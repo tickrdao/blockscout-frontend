@@ -68,7 +68,8 @@ const TxsTableItem = ({
           <TxEntity
             hash={ tx.hash }
             isLoading={ isLoading }
-            fontWeight="bold"
+            fontFamily="mono"
+            fontWeight="normal"
             noIcon
             maxW="100%"
             truncation="constant"
@@ -115,7 +116,7 @@ const TxsTableItem = ({
                 number={ tx.block_number }
                 noIcon
                 textStyle="sm"
-                fontWeight={ 500 }
+                fontWeight="normal"
               />
             ) }
             { tx.is_pending_update && <BlockPendingUpdateHint view="tx"/> }
@@ -130,10 +131,11 @@ const TxsTableItem = ({
           isLoading={ isLoading }
           mt="2px"
           mode="compact"
+          fontFamily="mono"
         />
       </TableCell>
       { !config.UI.views.tx.hiddenFields?.value && (
-        <TableCell isNumeric>
+        <TableCell isNumeric fontFamily="mono">
           <NativeCoinValue
             amount={ tx.value }
             noSymbol
@@ -146,7 +148,7 @@ const TxsTableItem = ({
         </TableCell>
       ) }
       { !config.UI.views.tx.hiddenFields?.tx_fee && (
-        <TableCell isNumeric maxW="220px">
+        <TableCell isNumeric maxW="220px" fontFamily="mono">
           <TxFee
             tx={ tx }
             accuracy={ 8 }

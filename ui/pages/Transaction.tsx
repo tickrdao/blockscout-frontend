@@ -16,6 +16,7 @@ import TextAd from 'ui/shared/ad/TextAd';
 import isCustomAppError from 'ui/shared/AppError/isCustomAppError';
 import EntityTags from 'ui/shared/EntityTags/EntityTags';
 import PageTitle from 'ui/shared/Page/PageTitle';
+import { PageTitleBackButton } from 'ui/shared/Page/PageTitleBackButton';
 import TxAssetFlows from 'ui/tx/TxAssetFlows';
 import TxAuthorizations from 'ui/tx/TxAuthorizations';
 import TxBlobs from 'ui/tx/TxBlobs';
@@ -135,6 +136,7 @@ const TransactionPageContent = () => {
       <TextAd mb={ 6 }/>
       <PageTitle
         title="Transaction details"
+        beforeTitle={ <PageTitleBackButton/> }
         contentAfter={ tags }
         secondRow={ titleSecondRow }
       />

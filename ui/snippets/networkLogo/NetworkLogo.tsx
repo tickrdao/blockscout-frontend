@@ -22,11 +22,15 @@ const LogoFallback = () => {
   );
 };
 
+const DEFAULT_HEIGHT = '24px';
+
 type Props = {
   className?: string;
+  // Tickr uses its square mark as the logo, rendered at 40px in the header
+  imageHeight?: string;
 };
 
-const NetworkLogo = ({ className }: Props) => {
+const NetworkLogo = ({ className, imageHeight = DEFAULT_HEIGHT }: Props) => {
 
   const logoSrc = useColorModeValue(config.UI.navigation.logo.default, config.UI.navigation.logo.dark || config.UI.navigation.logo.default);
 
@@ -37,7 +41,7 @@ const NetworkLogo = ({ className }: Props) => {
       aria-label="Link to main page"
     >
       <Image
-        h="24px"
+        h={ imageHeight }
         skeletonWidth="120px"
         src={ logoSrc }
         alt={ `${ config.chain.name } network logo` }

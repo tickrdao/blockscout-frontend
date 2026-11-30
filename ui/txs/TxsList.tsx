@@ -12,6 +12,13 @@ import type { TxsTranslationQuery } from './noves/useDescribeTxs';
 import TxsSocketNotice from './socket/TxsSocketNotice';
 import TxsListItem from './TxsListItem';
 
+// items sit inside the raised card from TxsContent: inset them and let the card outline replace the outer dividers
+const ITEMS_CSS = {
+  '& > *': { px: 4, borderColor: 'border.subtle' },
+  '& > *:first-of-type': { borderTopWidth: 0 },
+  '& > *:last-of-type': { borderBottomWidth: 0 },
+};
+
 interface Props {
   showBlockInfo: boolean;
   socketType?: TxsSocketType;
@@ -35,22 +42,24 @@ const TxsList = (props: Props) => {
   return (
     <Box>
       { props.socketType && <TxsSocketNotice type={ props.socketType } place="list" isLoading={ props.isLoading }/> }
-      { props.items.slice(0, renderedItemsNum).map((tx, index) => {
-        return (
-          <TxsListItem
-            key={ tx.hash + (props.isLoading ? index : '') }
-            tx={ tx }
-            showBlockInfo={ props.showBlockInfo }
-            currentAddress={ props.currentAddress }
-            enableTimeIncrement={ props.enableTimeIncrement }
-            isLoading={ props.isLoading }
-            animation={ initialList.getAnimationProp(tx) }
-            chainData={ chainData }
-            translationIsLoading={ props.translationQuery?.isLoading }
-            translationData={ props.translationQuery?.data?.find(({ txHash }) => txHash.toLowerCase() === tx.hash.toLowerCase()) }
-          />
-        );
-      }) }
+      <Box css={ ITEMS_CSS }>
+        { props.items.slice(0, renderedItemsNum).map((tx, index) => {
+          return (
+            <TxsListItem
+              key={ tx.hash + (props.isLoading ? index : '') }
+              tx={ tx }
+              showBlockInfo={ props.showBlockInfo }
+              currentAddress={ props.currentAddress }
+              enableTimeIncrement={ props.enableTimeIncrement }
+              isLoading={ props.isLoading }
+              animation={ initialList.getAnimationProp(tx) }
+              chainData={ chainData }
+              translationIsLoading={ props.translationQuery?.isLoading }
+              translationData={ props.translationQuery?.data?.find(({ txHash }) => txHash.toLowerCase() === tx.hash.toLowerCase()) }
+            />
+          );
+        }) }
+      </Box>
       <Box ref={ cutRef } h={ 0 }/>
     </Box>
   );

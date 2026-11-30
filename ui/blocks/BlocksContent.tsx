@@ -106,7 +106,15 @@ const BlocksContent = ({ type, query, enableSocket = true, top }: Props) => {
         ) }
         <BlocksList data={ query.data.items } isLoading={ query.isPlaceholderData } page={ query.pagination.page } chainData={ chainData }/>
       </Box>
-      <Box hideBelow="lg">
+      <Box
+        hideBelow="lg"
+        bg="bg.raised"
+        borderWidth="1px"
+        borderColor="border.raised"
+        borderRadius="lg"
+        // clip (not hidden) keeps the sticky table header working
+        overflow="clip"
+      >
         <BlocksTable
           data={ query.data.items }
           top={ top || (query.pagination.isVisible ? TABS_HEIGHT : 0) }

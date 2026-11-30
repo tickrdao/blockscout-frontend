@@ -17,11 +17,16 @@ export const recipe = defineSlotRecipe({
       textAlign: 'start',
       alignItems: 'center',
       verticalAlign: 'top',
-      fontWeight: 'medium',
+      fontWeight: 'normal',
     },
+    // Tickr column header: uppercase IBM Plex Mono eyebrow.
+    // Currency units ("tTICKR") are case-sensitive: wrap them in an element with `data-unit` to opt out of the uppercase transform.
     columnHeader: {
-      fontWeight: 'medium',
+      textStyle: 'eyebrow',
       textAlign: 'start',
+      '& [data-unit]': {
+        textTransform: 'none',
+      },
     },
   },
 
@@ -31,19 +36,22 @@ export const recipe = defineSlotRecipe({
         columnHeader: {
           color: 'table.header.fg',
           backgroundColor: 'table.header.bg',
-          _first: {
-            borderTopLeftRadius: '8px',
-          },
-          _last: {
-            borderTopRightRadius: '8px',
+          borderBottomWidth: '1px',
+          borderColor: 'table.header.border',
+          // sortable / toggle headers render a Link: keep the header colour, signal interactivity on hover only
+          '& .chakra-link': {
+            color: 'table.header.fg',
+            _hover: {
+              color: 'table.header.fg.hover',
+            },
           },
         },
         cell: {
           borderBottomWidth: '1px',
-          borderColor: 'border.divider',
+          borderColor: 'table.row.divider',
         },
         row: {
-          bg: 'bg.primary',
+          bg: 'table.row.bg',
         },
       },
     },
@@ -54,23 +62,23 @@ export const recipe = defineSlotRecipe({
           fontSize: 'sm',
         },
         columnHeader: {
-          px: '6px',
-          py: '10px',
+          px: 4,
+          py: 3,
           _first: {
-            pl: 3,
+            pl: '22px',
           },
           _last: {
-            pr: 3,
+            pr: '22px',
           },
         },
         cell: {
-          px: '6px',
+          px: 4,
           py: 4,
           _first: {
-            pl: 3,
+            pl: '22px',
           },
           _last: {
-            pr: 3,
+            pr: '22px',
           },
         },
       },

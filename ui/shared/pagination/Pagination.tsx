@@ -9,6 +9,15 @@ import { IconButton } from 'toolkit/chakra/icon-button';
 import { Skeleton } from 'toolkit/chakra/skeleton';
 import IconSvg from 'ui/shared/IconSvg';
 
+// Tickr current page: filled brand circle
+const CURRENT_PAGE_CSS = {
+  '&[data-selected]': {
+    bg: 'selected.option.bg',
+    color: 'text.onDark',
+    borderColor: 'transparent',
+  },
+};
+
 interface Props extends PaginationParams, Omit<HTMLChakraProps<'div'>, 'page' | 'direction'> {}
 
 const Pagination = (props: Props) => {
@@ -30,6 +39,7 @@ const Pagination = (props: Props) => {
         <Button
           variant="pagination"
           size="sm"
+          borderRadius="md"
           onClick={ resetPage }
           disabled={ page === 1 || isLoading }
         >
@@ -40,6 +50,7 @@ const Pagination = (props: Props) => {
         aria-label="Prev page"
         variant="pagination"
         boxSize={ 8 }
+        borderRadius="md"
         onClick={ onPrevPageClick }
         disabled={ !canGoBackwards || isLoading || page === 1 }
         loadingSkeleton={ showSkeleton }
@@ -55,6 +66,9 @@ const Pagination = (props: Props) => {
         mx={ 2 }
         minW={ 8 }
         px={ 2 }
+        borderRadius="full"
+        fontWeight={ 500 }
+        css={ CURRENT_PAGE_CSS }
       >
         { page }
       </Button>
@@ -62,6 +76,7 @@ const Pagination = (props: Props) => {
         aria-label="Next page"
         variant="pagination"
         boxSize={ 8 }
+        borderRadius="md"
         onClick={ onNextPageClick }
         disabled={ !hasNextPage || isLoading }
         loadingSkeleton={ showSkeleton }

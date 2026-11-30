@@ -48,14 +48,23 @@ const Tokens = ({ query, onSortChange, sort, actionBar, description, hasActiveFi
       </Box>
       <Box hideBelow="lg">
         { description }
-        <TokensTable
-          items={ data.items }
-          page={ pagination.page }
-          isLoading={ isPlaceholderData }
-          setSorting={ onSortChange }
-          sorting={ sort }
-          top={ tableTop }
-        />
+        <Box
+          bg="bg.raised"
+          borderWidth="1px"
+          borderColor="border.raised"
+          borderRadius="lg"
+          // clip (not hidden) keeps the sticky table header working
+          overflow="clip"
+        >
+          <TokensTable
+            items={ data.items }
+            page={ pagination.page }
+            isLoading={ isPlaceholderData }
+            setSorting={ onSortChange }
+            sorting={ sort }
+            top={ tableTop }
+          />
+        </Box>
       </Box>
     </>
   ) : null;

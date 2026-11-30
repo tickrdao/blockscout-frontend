@@ -8,13 +8,29 @@ import * as ContainerWithScrollY from 'ui/shared/ContainerWithScrollY';
 
 export const ITEM_VALUE_LINE_HEIGHT = { base: '30px', lg: '32px' };
 
+// Tickr details card: white raised card, label/value rows split by 1px dividers that run edge to edge.
+// Rows pull themselves out by the card padding (negative margin) so dividers span the full card width,
+// while any custom grid items placed in the container stay inset.
+const CARD_PX = { base: '16px', lg: '22px' };
+const CARD_PX_NEGATIVE = { base: '-16px', lg: '-22px' };
+const ROW_PY = { base: '6px', lg: '9px' };
+
 export const Container = (props: GridProps) => {
   return (
     <Grid
-      columnGap={ 8 }
-      rowGap={{ base: 0, lg: 3 }}
+      columnGap={ 0 }
+      rowGap={ 0 }
       templateColumns={{ base: 'minmax(0, 1fr)', lg: 'max-content minmax(728px, auto)' }}
-      textStyle={{ base: 'sm', lg: 'md' }}
+      textStyle="sm"
+      bg="bg.raised"
+      borderWidth="1px"
+      borderColor="border.raised"
+      borderRadius="lg"
+      px={ CARD_PX }
+      // keeps a trailing non-row item (e.g. the "View details" link) off the card's bottom edge
+      pb={ 3 }
+      // the first row's top divider is pulled 1px above the content box and clipped away
+      overflow="clip"
       { ...props }
     />
   );
@@ -39,12 +55,21 @@ export const ItemLabel = ({ hint, children, isLoading, id, hasScroll, ...rest }:
     <GridItem
       id={ id }
       minH={ ITEM_VALUE_LINE_HEIGHT }
-      _notFirst={{ mt: { base: 3, lg: 0 } }}
+      mt="-1px"
+      ml={ CARD_PX_NEGATIVE }
+      mr={{ base: CARD_PX_NEGATIVE.base, lg: 0 }}
+      pl={ CARD_PX }
+      pr={{ base: CARD_PX.base, lg: 4 }}
+      pt={ ROW_PY }
+      pb={{ base: 0, lg: ROW_PY.lg }}
+      borderTopWidth="1px"
+      borderColor="border.subtle"
+      color="text.secondary"
       { ...rest }
     >
       <Flex columnGap={{ base: 1, lg: 2 }} alignItems="flex-start" w="100%">
         { hint && <Hint label={ hint } isLoading={ isLoading } my={{ base: '5px', lg: '6px' }}/> }
-        <Skeleton loading={ isLoading } fontWeight={{ base: 700, lg: 500 }} py={{ base: '5px', lg: '4px' }} flexGrow={ 1 }>
+        <Skeleton loading={ isLoading } fontWeight={{ base: 500, lg: 400 }} py={{ base: '5px', lg: '6px' }} flexGrow={ 1 }>
           { children }
           { hasScroll && <ItemLabelScrollText/> }
         </Skeleton>
@@ -63,7 +88,14 @@ export const ItemValue = ({ children, multiRow = false, ...rest }: ItemValueProp
     <GridItem
       display="flex"
       alignItems="center"
+      mt={{ base: 0, lg: '-1px' }}
+      mr={ CARD_PX_NEGATIVE }
       pl={{ base: 6, lg: 0 }}
+      pr={ CARD_PX }
+      pt={{ base: 0, lg: ROW_PY.lg }}
+      pb={ ROW_PY }
+      borderTopWidth={{ base: 0, lg: '1px' }}
+      borderColor="border.subtle"
       minH={ ITEM_VALUE_LINE_HEIGHT }
       whiteSpace="nowrap"
       { ...(multiRow ? {
@@ -93,13 +125,13 @@ export const ItemValueWithScroll = ({ children, gradientHeight, onScrollVisibili
 
 export const ItemDivider = (props: GridItemProps) => {
   const { colSpan = { base: undefined, lg: 2 }, ...rest } = props;
+  // section break inside the details card: a full-bleed 8px band in the page colour
   return (
     <GridItem
       colSpan={ colSpan }
-      mt={{ base: 2, lg: 3 }}
-      mb={{ base: 0, lg: 3 }}
-      borderBottom="1px solid"
-      borderColor="border.divider"
+      mx={ CARD_PX_NEGATIVE }
+      h={ 2 }
+      bg="bg.subtle"
       { ...rest }
     />
   );

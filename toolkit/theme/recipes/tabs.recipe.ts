@@ -127,18 +127,31 @@ export const recipe = defineSlotRecipe({
     },
 
     variant: {
+      // Tickr underline tabs: 1px border.raised baseline, selected tab in brand blue with a 2px underline
       solid: {
+        list: {
+          _horizontal: {
+            borderBottomWidth: '1px',
+            borderBottomStyle: 'solid',
+            borderColor: 'tabs.solid.border',
+          },
+        },
         trigger: {
-          fontWeight: '600',
+          fontWeight: '500',
           gap: '1',
-          borderRadius: 'base',
+          borderRadius: 'none',
           color: 'tabs.solid.fg',
           bg: 'transparent',
+          _horizontal: {
+            borderBottomWidth: '2px',
+            borderBottomStyle: 'solid',
+            borderColor: 'transparent',
+          },
           _selected: {
-            bg: 'selected.control.bg',
-            color: 'selected.control.text',
+            color: 'tabs.solid.fg.selected',
+            borderColor: 'tabs.solid.border.selected',
             _hover: {
-              color: 'selected.control.text',
+              color: 'tabs.solid.fg.selected',
             },
           },
           _hover: {
@@ -160,10 +173,10 @@ export const recipe = defineSlotRecipe({
           fontWeight: '500',
           color: 'tabs.secondary.fg',
           bg: 'transparent',
-          borderWidth: '2px',
+          borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'tabs.secondary.border',
-          borderRadius: 'base',
+          borderRadius: 'md',
           _selected: {
             bg: 'selected.control.bg',
             color: 'selected.control.text',

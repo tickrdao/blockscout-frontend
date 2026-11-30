@@ -1,4 +1,4 @@
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Box, Flex } from '@chakra-ui/react';
 import React from 'react';
 
 import { route } from 'nextjs-routes';
@@ -10,8 +10,8 @@ import { Link } from 'toolkit/chakra/link';
 import useRedirectForInvalidAuthToken from 'ui/snippets/auth/useRedirectForInvalidAuthToken';
 
 import LatestTxsFallback from './fallbacks/LatestTxsFallback';
+import { HOME_CARD_PX, HomeCardEmpty } from './HomeCard';
 import LatestTxsItem from './LatestTxsItem';
-import LatestTxsItemMobile from './LatestTxsItemMobile';
 
 const LatestWatchlistTxs = () => {
   useRedirectForInvalidAuthToken();
@@ -28,23 +28,14 @@ const LatestWatchlistTxs = () => {
   }
 
   if (!data?.length) {
-    return <Text>No latest transactions found.</Text>;
+    return <HomeCardEmpty>No latest transactions found.</HomeCardEmpty>;
   }
 
   if (data) {
     const txsUrl = route({ pathname: '/txs', query: { tab: 'watchlist' } });
     return (
       <>
-        <Box mb={ 3 } display={{ base: 'block', lg: 'none' }} textStyle="sm">
-          { data.slice(0, txsCount).map(((tx, index) => (
-            <LatestTxsItemMobile
-              key={ tx.hash + (isPlaceholderData ? index : '') }
-              tx={ tx }
-              isLoading={ isPlaceholderData }
-            />
-          ))) }
-        </Box>
-        <Box mb={ 4 } display={{ base: 'none', lg: 'block' }} textStyle="sm">
+        <Box textStyle="sm">
           { data.slice(0, txsCount).map(((tx, index) => (
             <LatestTxsItem
               key={ tx.hash + (isPlaceholderData ? index : '') }
@@ -53,7 +44,7 @@ const LatestWatchlistTxs = () => {
             />
           ))) }
         </Box>
-        <Flex justifyContent="center">
+        <Flex justifyContent="center" px={ HOME_CARD_PX } py={ 3 } borderTopWidth="1px" borderTopStyle="solid" borderTopColor="border.subtle">
           <Link textStyle="sm" href={ txsUrl }>View all watch list transactions</Link>
         </Flex>
       </>

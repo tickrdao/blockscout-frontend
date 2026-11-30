@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display:block" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#avg-block-time_svg__a)" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round" stroke="#2D5FA8">
+    <path d="M10 5v5l3.333 1.667"/>
+    <path d="M18.333 10a8.333 8.333 0 1 1-16.666 0 8.333 8.333 0 0 1 16.666 0Z"/>
+  </g>
+  <defs>
+    <clipPath id="avg-block-time_svg__a">
+      <path fill="#fff" d="M0 0h20v20H0z"/>
+    </clipPath>
+  </defs>
+</svg>

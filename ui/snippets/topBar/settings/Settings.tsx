@@ -1,6 +1,8 @@
 import { Flex, Separator, VStack } from '@chakra-ui/react';
 import React from 'react';
 
+import config from 'configs/app';
+import type { IconButtonProps } from 'toolkit/chakra/icon-button';
 import { IconButton } from 'toolkit/chakra/icon-button';
 import { PopoverBody, PopoverContent, PopoverRoot, PopoverTrigger } from 'toolkit/chakra/popover';
 import { Tooltip } from 'toolkit/chakra/tooltip';
@@ -13,6 +15,25 @@ import SettingsIdentIcon from './SettingsIdentIcon';
 import SettingsLocalTime from './SettingsLocalTime';
 import SettingsPoorReputationTokens from './SettingsPoorReputationTokens';
 import SettingsScamTokens from './SettingsScamTokens';
+
+// The horizontal layout renders the gear inside the floating header (desktop) and the mobile header bar:
+// Tickr shows it as a neutral 36x36 icon button there. The vertical layout keeps the compact top bar link.
+const BUTTON_PROPS: IconButtonProps = config.UI.navigation.layout === 'horizontal' ? {
+  variant: 'icon_secondary',
+  boxSize: 9,
+  minW: 9,
+  px: 0,
+  borderRadius: 'md',
+  color: 'icon.primary',
+  _hover: { color: 'hover' },
+  _expanded: { color: 'hover' },
+} : {
+  variant: 'link',
+  size: '2xs',
+  borderRadius: 'sm',
+};
+
+const ICON_SIZE = config.UI.navigation.layout === 'horizontal' ? 4 : undefined;
 
 const Settings = () => {
   const popover = useDisclosure();
@@ -41,12 +62,10 @@ const Settings = () => {
         <Flex alignItems="center">
           <PopoverTrigger>
             <IconButton
-              variant="link"
-              size="2xs"
-              borderRadius="sm"
+              { ...BUTTON_PROPS }
               aria-label="User settings"
             >
-              <IconSvg name="gear"/>
+              <IconSvg name="gear" boxSize={ ICON_SIZE }/>
             </IconButton>
           </PopoverTrigger>
         </Flex>

@@ -1,4 +1,4 @@
-import { chakra, Box, Flex, Text, VStack, HStack } from '@chakra-ui/react';
+import { chakra, Box, Text } from '@chakra-ui/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { upperFirst } from 'es-toolkit';
 import React from 'react';
@@ -8,7 +8,6 @@ import type { Block } from 'types/api/block';
 
 import { route } from 'nextjs-routes';
 
-import config from 'configs/app';
 import useApiQuery, { getResourceKey } from 'lib/api/useApiQuery';
 import useInitialList from 'lib/hooks/useInitialList';
 import useIsMobile from 'lib/hooks/useIsMobile';
@@ -17,8 +16,6 @@ import useSocketChannel from 'lib/socket/useSocketChannel';
 import useSocketMessage from 'lib/socket/useSocketMessage';
 import { BLOCK } from 'stubs/block';
 import { HOMEPAGE_STATS } from 'stubs/stats';
-import { Heading } from 'toolkit/chakra/heading';
-import { Link } from 'toolkit/chakra/link';
 import { Skeleton } from 'toolkit/chakra/skeleton';
 import { Tooltip } from 'toolkit/chakra/tooltip';
 import { nbsp } from 'toolkit/utils/htmlEntities';
@@ -26,17 +23,18 @@ import FallbackRpcIcon from 'ui/shared/fallbacks/FallbackRpcIcon';
 
 import LatestBlocksDegraded from './fallbacks/LatestBlocksDegraded';
 import { useHomeRpcDataContext } from './fallbacks/rpcDataContext';
+import { HomeCard, HomeCardEmpty, HomeCardHeader, HomeViewAllLink } from './HomeCard';
 import LatestBlocksItem from './LatestBlocksItem';
+
+const BLOCKS_MAX_COUNT = 6;
+const BLOCKS_MAX_COUNT_MOBILE = 4;
+// only the newest blocks that arrived via the socket are tinted
+const HIGHLIGHTED_ROWS_MAX = 2;
 
 const LatestBlocks = () => {
   const isMobile = useIsMobile();
-  // const blocksMaxCount = isMobile ? 2 : 3;
-  let blocksMaxCount: number;
-  if (config.features.rollup.isEnabled || config.UI.views.block.hiddenFields?.total_reward) {
-    blocksMaxCount = isMobile ? 4 : 5;
-  } else {
-    blocksMaxCount = isMobile ? 2 : 3;
-  }
+  // the API returns the 4 latest blocks; new blocks from the socket fill the list up to this size
+  const blocksMaxCount = isMobile ? BLOCKS_MAX_COUNT_MOBILE : BLOCKS_MAX_COUNT;
   const { data, isPlaceholderData, isError } = useApiQuery('general:homepage_blocks', {
     queryOptions: {
       placeholderData: Array(blocksMaxCount).fill(BLOCK),
@@ -90,56 +88,57 @@ const LatestBlocks = () => {
       const dataToShow = data.slice(0, blocksMaxCount);
 
       return (
-        <>
-          <VStack gap={ 2 } mb={ 3 } overflow="hidden" alignItems="stretch">
-            { dataToShow.map(((block, index) => (
-              <LatestBlocksItem
-                key={ block.height + (isPlaceholderData ? String(index) : '') }
-                block={ block }
-                isLoading={ isPlaceholderData }
-                animation={ initialList.getAnimationProp(block) }
-              />
-            ))) }
-          </VStack>
-          <Flex justifyContent="center">
-            <Link textStyle="sm" href={ route({ pathname: '/blocks' }) } loading={ isPlaceholderData }>View all blocks</Link>
-          </Flex>
-        </>
+        <Box overflow="hidden">
+          { dataToShow.map(((block, index) => (
+            <LatestBlocksItem
+              key={ block.height + (isPlaceholderData ? String(index) : '') }
+              block={ block }
+              isLoading={ isPlaceholderData }
+              animation={ initialList.getAnimationProp(block) }
+              isHighlighted={ !isPlaceholderData && index < HIGHLIGHTED_ROWS_MAX && initialList.isNew(block) }
+            />
+          ))) }
+        </Box>
       );
     }
-    return <Box textStyle="sm">No latest blocks found.</Box>;
+    return <HomeCardEmpty>No latest blocks found.</HomeCardEmpty>;
   })();
 
   const networkUtilization = getNetworkUtilizationParams(statsQueryResult.data?.network_utilization_percentage ?? 0);
 
-  return (
-    <Box width={{ base: '100%', lg: '280px' }} flexShrink={ 0 }>
-      <HStack alignItems="center">
-        <Heading level="3">Latest blocks</Heading>
-        { isRpcData && <FallbackRpcIcon/> }
-      </HStack>
+  const meta = (
+    <>
       { statsQueryResult.data?.network_utilization_percentage !== undefined && (
-        <Skeleton loading={ statsQueryResult.isPlaceholderData } mt={ 2 } display="inline-block" textStyle="sm">
+        <Skeleton loading={ statsQueryResult.isPlaceholderData } display="inline-block" textStyle="xs" color="text.secondary">
           <Text as="span">
             Network utilization:{ nbsp }
           </Text>
           <Tooltip content={ `${ upperFirst(networkUtilization.load) } load` }>
-            <Text as="span" color={ networkUtilization.color } fontWeight={ 700 }>
+            <Text as="span" color={ networkUtilization.color } fontWeight={ 500 }>
               { statsQueryResult.data?.network_utilization_percentage.toFixed(2) }%
             </Text>
           </Tooltip>
         </Skeleton>
       ) }
       { statsQueryResult.data?.celo && (
-        <Box whiteSpace="pre-wrap" textStyle="sm" mt={ 2 }>
+        <Box whiteSpace="pre-wrap" textStyle="xs" color="text.secondary">
           <span>Current epoch: </span>
-          <chakra.span fontWeight={ 700 }>#{ statsQueryResult.data.celo.epoch_number }</chakra.span>
+          <chakra.span fontWeight={ 500 } color="text.primary">#{ statsQueryResult.data.celo.epoch_number }</chakra.span>
         </Box>
       ) }
-      <Box mt={ 3 }>
-        { content }
-      </Box>
-    </Box>
+    </>
+  );
+
+  return (
+    <HomeCard>
+      <HomeCardHeader
+        title="Latest Blocks"
+        titleExtra={ isRpcData ? <FallbackRpcIcon/> : null }
+        meta={ meta }
+        right={ <HomeViewAllLink href={ route({ pathname: '/blocks' }) } loading={ isPlaceholderData } ariaLabel="View all blocks"/> }
+      />
+      { content }
+    </HomeCard>
   );
 };
 

@@ -4,9 +4,9 @@ export const recipe = defineRecipe({
   base: {
     display: 'flex',
     gap: 0,
-    fontWeight: 600,
+    fontWeight: 500,
     overflow: 'hidden',
-    borderRadius: 'base',
+    borderRadius: 'md',
     _disabled: {
       opacity: 'control.disabled',
     },
@@ -49,16 +49,20 @@ export const recipe = defineRecipe({
           bg: 'red.500',
         },
       },
+      // Tickr outlined button, e.g. "Add Network": white surface, 1px border.raised, primary text
       outline: {
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderStyle: 'solid',
-        bg: 'transparent',
+        bg: 'button.outline.bg',
         color: 'button.outline.fg',
-        borderColor: 'button.outline.fg',
+        borderColor: 'button.outline.border',
         _hover: {
-          bg: 'transparent',
-          color: 'hover',
-          borderColor: 'hover',
+          bg: 'button.outline.bg',
+          color: 'button.outline.fg',
+          borderColor: 'button.outline.border.hover',
+        },
+        _expanded: {
+          borderColor: 'button.outline.border.hover',
         },
         _loading: {
           opacity: 1,
@@ -70,7 +74,7 @@ export const recipe = defineRecipe({
         },
       },
       outline_danger: {
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderStyle: 'solid',
         bg: 'transparent',
         color: 'red.600',
@@ -90,7 +94,7 @@ export const recipe = defineRecipe({
         },
       },
       dropdown: {
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderStyle: 'solid',
         bg: 'transparent',
         color: 'button.dropdown.fg',
@@ -135,7 +139,7 @@ export const recipe = defineRecipe({
         bg: 'transparent',
         color: 'button.header.fg',
         borderColor: 'button.header.border',
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderStyle: 'solid',
         _hover: {
           bg: 'transparent',
@@ -208,7 +212,7 @@ export const recipe = defineRecipe({
         bg: 'transparent',
         color: 'button.segmented.fg',
         borderColor: 'selected.control.bg',
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderStyle: 'solid',
         borderRadius: 'none',
         _hover: {
@@ -228,16 +232,16 @@ export const recipe = defineRecipe({
         _notLast: {
           borderRightWidth: '0',
           _selected: {
-            borderRightWidth: '2px',
+            borderRightWidth: '1px',
           },
         },
         _first: {
-          borderTopLeftRadius: 'base',
-          borderBottomLeftRadius: 'base',
+          borderTopLeftRadius: 'md',
+          borderBottomLeftRadius: 'md',
         },
         _last: {
-          borderTopRightRadius: 'base',
-          borderBottomRightRadius: 'base',
+          borderTopRightRadius: 'md',
+          borderBottomRightRadius: 'md',
         },
       },
       plain: {
@@ -273,6 +277,18 @@ export const recipe = defineRecipe({
         },
         _disabled: {
           color: 'text.secondary',
+        },
+      },
+      // Tickr "View All →" pill: light brand fill, brand text, fully rounded, compact
+      pill: {
+        bg: 'link.pill.bg',
+        color: 'link.pill.fg',
+        border: 'none',
+        borderRadius: 'full',
+        fontWeight: 500,
+        _hover: {
+          bg: 'link.pill.bg.hover',
+          color: 'link.pill.fg',
         },
       },
       icon_secondary: {
@@ -320,7 +336,7 @@ export const recipe = defineRecipe({
         },
       },
       pagination: {
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderStyle: 'solid',
         bg: 'transparent',
         color: 'button.pagination.fg',
@@ -366,7 +382,7 @@ export const recipe = defineRecipe({
         h: 8,
         minW: 8,
         textStyle: 'sm',
-        borderRadius: 'base',
+        borderRadius: 'md',
         gap: 1,
         _icon: { boxSize: 'auto' },
       },
@@ -375,13 +391,17 @@ export const recipe = defineRecipe({
         h: 10,
         minW: 10,
         textStyle: 'md',
-        borderRadius: 'base',
+        borderRadius: 'md',
         gap: 2,
         _icon: { boxSize: 'auto' },
         '& .chakra-spinner': { '--spinner-size': '20px' },
       },
     },
   },
+  compoundVariants: [
+    // size radii are declared per size; keep the pill fully rounded at every size
+    { variant: 'pill', css: { borderRadius: 'full' } },
+  ],
   defaultVariants: {
     size: 'md',
     variant: 'solid',

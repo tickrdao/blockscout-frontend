@@ -4,6 +4,7 @@ import addressEntity from './globals/address-entity';
 import entity from './globals/entity';
 import recaptcha from './globals/recaptcha';
 import scrollbar from './globals/scrollbar';
+import stickyTop from './globals/sticky-top';
 
 const webkitAutofillOverrides = {
   WebkitTextFillColor: 'var(--chakra-colors-input-fg)',
@@ -57,6 +58,7 @@ const globalCss: SystemConfig['globalCss'] = {
   ...scrollbar,
   ...entity,
   ...addressEntity,
+  ...stickyTop,
 };
 
 export default globalCss;

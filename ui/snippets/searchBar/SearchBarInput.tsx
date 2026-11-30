@@ -12,6 +12,7 @@ import { ClearButton } from 'toolkit/components/buttons/ClearButton';
 import IconSvg from 'ui/shared/IconSvg';
 
 const nameServicesFeature = config.features.nameServices;
+const INPUT_BORDER_WIDTH = '1px';
 
 interface Props extends Omit<HTMLChakraProps<'form'>, 'onChange'> {
   onChange?: (value: string) => void;
@@ -36,8 +37,8 @@ const SearchBarInput = (
   const isMobile = useIsMobile();
 
   const borderWidthHeroBanner = useColorModeValue(
-    config.UI.homepage.heroBanner?.search?.border_width?.[0] ?? '0px',
-    config.UI.homepage.heroBanner?.search?.border_width?.[1] ?? '0px',
+    config.UI.homepage.heroBanner?.search?.border_width?.[0] ?? INPUT_BORDER_WIDTH,
+    config.UI.homepage.heroBanner?.search?.border_width?.[1] ?? config.UI.homepage.heroBanner?.search?.border_width?.[0] ?? INPUT_BORDER_WIDTH,
   );
 
   const handleChange = React.useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -97,11 +98,17 @@ const SearchBarInput = (
       <ClearButton onClick={ onClear } visible={ Boolean(value?.length) } mx={ 2 }/>
       { !isMobile && (
         <Center
+          as="kbd"
           boxSize="20px"
           mr={ 2 }
+          bgColor="bg.subtle"
           borderRadius="sm"
           borderWidth="1px"
-          borderColor="input.element"
+          borderColor="border.divider"
+          color="text.secondary"
+          fontFamily="mono"
+          fontSize="12px"
+          lineHeight="16px"
         >
           /
         </Center>
@@ -117,8 +124,8 @@ const SearchBarInput = (
       onBlur={ onBlur }
       onClick={ onFormClick }
       w="100%"
-      backgroundColor="bg.primary"
-      borderRadius="base"
+      backgroundColor={ isHeroBanner ? 'transparent' : 'bg.primary' }
+      borderRadius={ isHeroBanner ? 'md' : 'base' }
       position="relative"
       zIndex={ isSuggestOpen ? 'modal' : 'auto' }
       { ...rest }
@@ -134,9 +141,10 @@ const SearchBarInput = (
           onChange={ handleChange }
           onFocus={ onFocus }
           tabIndex={ readOnly ? -1 : 0 }
-          borderWidth={ isHeroBanner ? borderWidthHeroBanner : '2px' }
+          borderWidth={ isHeroBanner ? borderWidthHeroBanner : INPUT_BORDER_WIDTH }
           borderStyle="solid"
-          borderColor={{ _light: 'blackAlpha.100', _dark: 'whiteAlpha.200' }}
+          borderColor="border.raised"
+          borderRadius={ isHeroBanner ? 'md' : undefined }
           color={{ _light: 'black', _dark: 'white' }}
           backgroundColor={{ base: isHeroBanner ? 'input.bg' : 'dialog.bg', lg: 'input.bg' }}
           _hover={{ borderColor: 'input.border.hover' }}

@@ -1,94 +1,108 @@
-import { Box, Flex, Grid } from '@chakra-ui/react';
-import { capitalize } from 'es-toolkit';
+import { Box, Flex } from '@chakra-ui/react';
 import React from 'react';
 
 import type { Block } from 'types/api/block';
 
-import config from 'configs/app';
-import getBlockTotalReward from 'lib/block/getBlockTotalReward';
-import getNetworkValidatorTitle from 'lib/networks/getNetworkValidatorTitle';
-import { currencyUnits } from 'lib/units';
+import { Progress } from 'toolkit/chakra/progress';
 import { Skeleton } from 'toolkit/chakra/skeleton';
 import { Tooltip } from 'toolkit/chakra/tooltip';
-import { thinsp } from 'toolkit/utils/htmlEntities';
-import AddressEntity from 'ui/shared/entities/address/AddressEntity';
 import BlockEntity from 'ui/shared/entities/block/BlockEntity';
 import IconSvg from 'ui/shared/IconSvg';
 import TimeWithTooltip from 'ui/shared/time/TimeWithTooltip';
-import SimpleValue from 'ui/shared/value/SimpleValue';
+
+import { HOME_CARD_PX } from './HomeCard';
+import { HOME_ICONS, HomeIconTile } from './HomeIconTile';
 
 type Props = {
   block: Block;
   isLoading?: boolean;
   animation?: string;
+  isHighlighted?: boolean;
 };
 
-const LatestBlocksItem = ({ block, isLoading, animation }: Props) => {
-  const totalReward = getBlockTotalReward(block);
+const HASH_HEAD_LENGTH = 12;
+const GAS_FORMAT = { notation: 'compact', maximumFractionDigits: 1 } as const;
+
+const formatPercent = (value: number) => `${ Number(value.toFixed(2)) }%`;
+
+const LatestBlocksItem = ({ block, isLoading, animation, isHighlighted }: Props) => {
+  const gasUsed = Number(block.gas_used ?? 0);
+  const gasUsedPercentage = block.gas_used_percentage ?? 0;
+  const txsCount = block.transactions_count;
+
   return (
-    <Box
+    <Flex
       animation={ animation }
-      borderRadius="md"
-      border="1px solid"
-      borderColor="border.divider"
-      p={ 3 }
+      alignItems="center"
+      columnGap="14px"
+      minH="64px"
+      py={ 3 }
+      px={ HOME_CARD_PX }
+      bgColor={ isHighlighted ? 'bg.highlight' : undefined }
+      transitionProperty="background-color"
+      transitionDuration="slow"
+      borderTopWidth="1px"
+      borderTopStyle="solid"
+      borderTopColor="border.subtle"
+      _first={{ borderTopWidth: 0 }}
     >
-      <Flex alignItems="center" overflow="hidden" w="100%" mb={ 3 }>
-        <BlockEntity
-          isLoading={ isLoading }
-          number={ block.height }
-          tailLength={ 2 }
-          textStyle="md"
-          fontWeight={ 500 }
-          mr="auto"
-        />
-        { block.celo?.l1_era_finalized_epoch_number && (
-          <Tooltip content={ `Finalized epoch #${ block.celo.l1_era_finalized_epoch_number }` }>
-            <IconSvg name="checkered_flag" boxSize={ 5 } p="1px" ml={ 2 } isLoading={ isLoading } flexShrink={ 0 }/>
+      <HomeIconTile src={ HOME_ICONS.block } variant="neutral" isLoading={ isLoading }/>
+      <Box flex="1 1 0" minW={ 0 }>
+        <Flex alignItems="center" columnGap={ 2 } minW={ 0 }>
+          <BlockEntity
+            isLoading={ isLoading }
+            number={ block.height }
+            noIcon
+            fontFamily="mono"
+            fontSize="15px"
+            lineHeight="22px"
+            fontWeight={ 500 }
+            minW={ 0 }
+          />
+          { block.celo?.l1_era_finalized_epoch_number && (
+            <Tooltip content={ `Finalized epoch #${ block.celo.l1_era_finalized_epoch_number }` }>
+              <IconSvg name="checkered_flag" boxSize={ 4 } isLoading={ isLoading } flexShrink={ 0 }/>
+            </Tooltip>
+          ) }
+          <TimeWithTooltip
+            timestamp={ block.timestamp }
+            enableIncrement={ !isLoading }
+            timeFormat="relative"
+            isLoading={ isLoading }
+            color="text.tertiary"
+            textStyle="xs"
+            flexShrink={ 0 }
+          />
+        </Flex>
+        <Skeleton loading={ isLoading } textStyle="mono.sm" color="text.tertiary" w="fit-content" maxW="100%" truncate>
+          { block.hash ? `${ block.hash.slice(0, HASH_HEAD_LENGTH) }…` : null }
+        </Skeleton>
+      </Box>
+      <Flex flexDir="column" alignItems="flex-end" flexShrink={ 0 }>
+        <Skeleton loading={ isLoading } textStyle="sm" fontWeight={ 500 } color="text.primary">
+          { txsCount.toLocaleString() } { txsCount === 1 ? 'txn' : 'txns' }
+        </Skeleton>
+        <Flex alignItems="center" columnGap="6px">
+          <Tooltip content="Gas used" disabled={ isLoading }>
+            <Skeleton loading={ isLoading } textStyle="sm" color="text.secondary">
+              { gasUsed.toLocaleString(undefined, GAS_FORMAT) }
+            </Skeleton>
           </Tooltip>
-        ) }
-        <TimeWithTooltip
-          timestamp={ block.timestamp }
-          enableIncrement={ !isLoading }
-          timeFormat="relative"
-          isLoading={ isLoading }
-          color="text.secondary"
-          display="inline-block"
-          textStyle="sm"
-          flexShrink={ 0 }
-          ml={ 2 }
-        />
+          <Skeleton loading={ isLoading } borderRadius="full">
+            <Progress
+              value={ Math.min(gasUsedPercentage, 100) }
+              w="48px"
+              color="atlantic.500"
+              trackProps={{ h: '6px', borderRadius: 'full', bgColor: 'progress.track' }}
+              aria-label="Gas used percentage"
+            />
+          </Skeleton>
+          <Skeleton loading={ isLoading } textStyle="xs" color="text.tertiary" minW="24px" textAlign="right">
+            { formatPercent(gasUsedPercentage) }
+          </Skeleton>
+        </Flex>
       </Flex>
-      <Grid gridGap={ 2 } templateColumns="auto minmax(0, 1fr)" textStyle="sm">
-        <Skeleton loading={ isLoading }>Txn</Skeleton>
-        <Skeleton loading={ isLoading } color="text.secondary"><span>{ block.transactions_count }</span></Skeleton>
-
-        { !config.features.rollup.isEnabled && !config.UI.views.block.hiddenFields?.total_reward && (
-          <>
-            <Skeleton loading={ isLoading }>Reward</Skeleton>
-            <SimpleValue
-              value={ totalReward }
-              loading={ isLoading }
-              color="text.secondary"
-              endElement={ `${ thinsp }${ currencyUnits.ether }` }
-            />
-          </>
-        ) }
-
-        { !config.features.rollup.isEnabled && !config.UI.views.block.hiddenFields?.miner && (
-          <>
-            <Skeleton loading={ isLoading }>{ capitalize(getNetworkValidatorTitle()) }</Skeleton>
-            <AddressEntity
-              address={ block.miner }
-              isLoading={ isLoading }
-              noIcon
-              noCopy
-              truncation="constant"
-            />
-          </>
-        ) }
-      </Grid>
-    </Box>
+    </Flex>
   );
 };
 

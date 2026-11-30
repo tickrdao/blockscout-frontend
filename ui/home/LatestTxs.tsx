@@ -1,26 +1,24 @@
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
 import React from 'react';
 
-import { route } from 'nextjs-routes';
-
-import config from 'configs/app';
 import useApiQuery from 'lib/api/useApiQuery';
 import { AddressHighlightProvider } from 'lib/contexts/addressHighlight';
 import useIsMobile from 'lib/hooks/useIsMobile';
 import { TX } from 'stubs/tx';
-import { Link } from 'toolkit/chakra/link';
 import SocketNewItemsNotice from 'ui/shared/SocketNewItemsNotice';
 import useNewTxsSocket from 'ui/txs/socket/useTxsSocketTypeAll';
 
 import LatestTxsDegraded from './fallbacks/LatestTxsDegraded';
+import { HOME_CARD_PX, HomeCardEmpty } from './HomeCard';
 import LatestTxsItem from './LatestTxsItem';
-import LatestTxsItemMobile from './LatestTxsItemMobile';
+import { getLatestTxsUrl } from './utils';
 
-const zetachainFeature = config.features.zetachain;
+const TXS_MAX_COUNT = 6;
+const TXS_MAX_COUNT_MOBILE = 4;
 
 const LatestTxs = () => {
   const isMobile = useIsMobile();
-  const txsCount = isMobile ? 2 : 5;
+  const txsCount = isMobile ? TXS_MAX_COUNT_MOBILE : TXS_MAX_COUNT;
   const { data, isPlaceholderData, isError } = useApiQuery('general:homepage_txs', {
     queryOptions: {
       placeholderData: Array(txsCount).fill(TX),
@@ -33,22 +31,19 @@ const LatestTxs = () => {
     return <LatestTxsDegraded maxNum={ txsCount }/>;
   }
 
-  if (data) {
-    const txsUrl = route({ pathname: `/txs`, query: zetachainFeature.isEnabled ? { tab: 'evm' } : undefined });
+  if (data && data.length > 0) {
     return (
       <>
-        <SocketNewItemsNotice borderBottomRadius={ 0 } url={ txsUrl } num={ num } showErrorAlert={ showErrorAlert } isLoading={ isPlaceholderData }/>
-        <Box mb={ 3 } display={{ base: 'block', lg: 'none' }} textStyle="sm">
-          { data.slice(0, txsCount).map(((tx, index) => (
-            <LatestTxsItemMobile
-              key={ tx.hash + (isPlaceholderData ? index : '') }
-              tx={ tx }
-              isLoading={ isPlaceholderData }
-            />
-          ))) }
-        </Box>
+        <SocketNewItemsNotice
+          borderRadius={ 0 }
+          px={ HOME_CARD_PX }
+          url={ getLatestTxsUrl() }
+          num={ num }
+          showErrorAlert={ showErrorAlert }
+          isLoading={ isPlaceholderData }
+        />
         <AddressHighlightProvider>
-          <Box mb={ 3 } display={{ base: 'none', lg: 'block' }} textStyle="sm">
+          <Box textStyle="sm">
             { data.slice(0, txsCount).map(((tx, index) => (
               <LatestTxsItem
                 key={ tx.hash + (isPlaceholderData ? index : '') }
@@ -58,14 +53,11 @@ const LatestTxs = () => {
             ))) }
           </Box>
         </AddressHighlightProvider>
-        <Flex justifyContent="center">
-          <Link textStyle="sm" loading={ isPlaceholderData } href={ txsUrl }>View all transactions</Link>
-        </Flex>
       </>
     );
   }
 
-  return <Text>No latest transactions found.</Text>;
+  return <HomeCardEmpty>No latest transactions found.</HomeCardEmpty>;
 };
 
 export default LatestTxs;

@@ -4,9 +4,11 @@ import React from 'react';
 import FallbackBox from 'ui/shared/fallbacks/FallbackBox';
 import IconSvg from 'ui/shared/IconSvg';
 
+import { HOME_CARD_PX } from '../HomeCard';
+
 const LatestBlocksFallback = () => {
   return (
-    <Box>
+    <Box px={ HOME_CARD_PX } py={ 4 }>
       <Box color="text.secondary" textStyle="sm">Failed to load data. Please try again later.</Box>
       <VStack rowGap={ 3 } mt={ 3 }>
         { Array.from({ length: 2 }).map((_, index) => (

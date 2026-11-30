@@ -86,6 +86,21 @@ interface Props {
 const externalTxFeature = config.features.externalTxs;
 const rollupFeature = config.features.rollup;
 
+// Tickr "Show More" row: full-bleed, centered, with a divider on top
+const SHOW_MORE_ROW_PROPS = {
+  mt: '-1px',
+  mx: { base: '-16px', lg: '-22px' },
+  w: 'auto',
+  display: 'flex',
+  justifyContent: 'center',
+  py: 3,
+  borderTopWidth: '1px',
+  borderColor: 'border.subtle',
+  color: 'text.secondary',
+  textDecorationLine: 'none',
+  _hover: { color: 'hover', textDecorationLine: 'none' },
+};
+
 const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: Props) => {
   const [ isExpanded, setIsExpanded ] = React.useState(false);
 
@@ -144,7 +159,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
   const hasInterop = rollupFeature.isEnabled && rollupFeature.interopEnabled && data.op_interop_messages && data.op_interop_messages.length > 0;
 
   return (
-    <DetailedInfo.Container templateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(215px, auto) minmax(0, 1fr)' }}>
+    <DetailedInfo.Container templateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(215px, auto) minmax(0, 1fr)' }} pb={ 0 }>
 
       { config.features.metasuites.isEnabled && (
         <>
@@ -174,7 +189,10 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
       >
         Transaction hash
       </DetailedInfo.ItemLabel>
-      <DetailedInfo.ItemValue multiRow={ config.features.externalTxs.isEnabled && externalTxsQuery.data && externalTxsQuery.data.length > 0 }>
+      <DetailedInfo.ItemValue
+        multiRow={ config.features.externalTxs.isEnabled && externalTxsQuery.data && externalTxsQuery.data.length > 0 }
+        fontFamily="mono"
+      >
         <Flex flexWrap="nowrap" alignItems="center" overflow="hidden">
           { data.status === null && <Spinner mr={ 2 } size="sm" flexShrink={ 0 }/> }
           <Skeleton loading={ isLoading } overflow="hidden">
@@ -291,7 +309,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
           >
             Revert reason
           </DetailedInfo.ItemLabel>
-          <DetailedInfo.ItemValue flexWrap="wrap" mt={{ base: '5px', lg: '4px' }}>
+          <DetailedInfo.ItemValue flexWrap="wrap" pt={{ base: '5px', lg: '13px' }}>
             <TxRevertReason { ...data.revert_reason }/>
           </DetailedInfo.ItemValue>
         </>
@@ -456,6 +474,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
       <DetailedInfo.ItemValue columnGap={ 3 }>
         <AddressEntity
           address={ data.from }
+          fontFamily="mono"
           isLoading={ isLoading }
         />
         { data.from.name && <Text>{ data.from.name }</Text> }
@@ -483,6 +502,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
                 <AddressEntity
                   address={ toAddress }
                   isLoading={ isLoading }
+                  fontFamily="mono"
                 />
                 { executionSuccessBadge }
                 { executionFailedBadge }
@@ -864,8 +884,13 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
       ) }
       <TxInfoScrollFees data={ data } isLoading={ isLoading }/>
 
-      <CollapsibleDetails loading={ isLoading } mt={ 6 } gridColumn={{ base: undefined, lg: '1 / 3' }} isExpanded={ isExpanded } onClick={ handleCutLinkClick }>
-        <GridItem colSpan={{ base: undefined, lg: 2 }} mt={{ base: 1, lg: 4 }}/>
+      <CollapsibleDetails
+        loading={ isLoading }
+        gridColumn={{ base: undefined, lg: '1 / 3' }}
+        isExpanded={ isExpanded }
+        onClick={ handleCutLinkClick }
+        { ...SHOW_MORE_ROW_PROPS }
+      >
 
         <TxDetailsSetMaxGasLimit data={ data }/>
 
@@ -960,7 +985,7 @@ const TxInfo = ({ data, tacOperations, isLoading, socketStatus, noTxActions }: P
             >
               Decoded input data
             </DetailedInfo.ItemLabel>
-            <DetailedInfo.ItemValue flexWrap="wrap" mt={{ base: '5px', lg: '4px' }}>
+            <DetailedInfo.ItemValue flexWrap="wrap" pt={{ base: '5px', lg: '13px' }}>
               <LogDecodedInputData data={ data.decoded_input }/>
             </DetailedInfo.ItemValue>
           </>

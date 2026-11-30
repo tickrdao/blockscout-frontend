@@ -1,3 +1,4 @@
+import { chakra } from '@chakra-ui/react';
 import React from 'react';
 
 import type { TxsSocketType } from './socket/types';
@@ -55,8 +56,8 @@ const TxsTable = ({
   const isMobile = useIsMobile();
 
   const feeCurrency = config.UI.views.tx.hiddenFields?.fee_currency || config.chain.hasMultipleGasCurrencies ?
-    '' :
-    ' ' + currencyUnits.ether;
+    null :
+    <> <chakra.span data-unit>{ currencyUnits.ether }</chakra.span></>;
 
   const TableHeaderComponent = stickyHeader ? TableHeaderSticky : TableHeader;
 
@@ -105,7 +106,7 @@ const TxsTable = ({
                   sortValue={ sort }
                   onSortToggle={ onSortToggle }
                 >
-                  { `Value ${ currencyUnits.ether }` }
+                  Value <chakra.span data-unit>{ currencyUnits.ether }</chakra.span>
                 </TableColumnHeaderSortable>
               ) : (
                 <TableColumnHeader width={ baseWidth } isNumeric>Value</TableColumnHeader>
@@ -121,7 +122,7 @@ const TxsTable = ({
                   sortValue={ sort }
                   onSortToggle={ onSortToggle }
                 >
-                  { `Fee${ feeCurrency }` }
+                  Fee{ feeCurrency }
                 </TableColumnHeaderSortable>
               ) : (
                 <TableColumnHeader width={ baseWidth } isNumeric pr={ 5 }>Fee</TableColumnHeader>

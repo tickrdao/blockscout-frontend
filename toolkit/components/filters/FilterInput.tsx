@@ -77,7 +77,6 @@ export const FilterInput = ({
           onFocus={ onFocus }
           onBlur={ onBlur }
           placeholder={ placeholder }
-          borderWidth="2px"
           textOverflow="ellipsis"
           whiteSpace="nowrap"
           type={ type }

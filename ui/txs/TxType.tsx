@@ -30,7 +30,7 @@ const TxType = ({ types, isLoading, ...rest }: Props) => {
   switch (typeToShow) {
     case 'contract_call':
       label = 'Contract call';
-      colorPalette = 'blue';
+      colorPalette = 'gray';
       break;
     case 'blob_transaction':
       label = 'Blob txn';

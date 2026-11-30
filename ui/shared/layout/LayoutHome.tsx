@@ -18,7 +18,7 @@ const LayoutHome = ({ children }: Props) => {
         <Layout.MainArea>
           <Layout.SideBar/>
           <Layout.MainColumn
-            paddingTop={{ base: 3, lg: 6 }}
+            paddingTop={{ base: 3, lg: 8 }}
           >
             <HeaderAlert mb={ 3 }/>
             <AppErrorBoundary>
