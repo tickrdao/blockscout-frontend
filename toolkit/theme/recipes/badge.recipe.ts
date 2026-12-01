@@ -19,6 +19,16 @@ export const recipe = defineRecipe({
   variants: {
     variant: {
       subtle: {},
+      // Tickr status pill, e.g. green "Success": fully rounded, 12/16 medium
+      status: {
+        borderRadius: 'full',
+        px: 3,
+        py: 1,
+        minH: '6',
+        _loading: {
+          borderRadius: 'full',
+        },
+      },
     },
     colorPalette: {
       gray: {
@@ -118,11 +128,15 @@ export const recipe = defineRecipe({
         h: '4.5',
         minH: '4.5',
       },
+      // Tickr tag: 12/18 medium, 8px x 2px padding, 4px radius
       md: {
-        textStyle: 'sm',
-        px: '1',
+        // set textStyle explicitly: Chakra's default badge recipe (merged underneath this one)
+        // gives md `textStyle: 'sm'`, which otherwise expands after and wins over plain fontSize
+        textStyle: 'xs',
+        lineHeight: '18px',
+        px: '2',
         py: '0.5',
-        minH: '6',
+        minH: '5.5',
       },
       lg: {
         textStyle: 'sm',
@@ -133,6 +147,10 @@ export const recipe = defineRecipe({
       },
     },
   },
+  compoundVariants: [
+    // the status pill keeps its own padding at the default size
+    { variant: 'status', size: 'md', css: { textStyle: 'xs', px: 3, py: 1, minH: 6 } },
+  ],
   defaultVariants: {
     variant: 'subtle',
     colorPalette: 'gray',

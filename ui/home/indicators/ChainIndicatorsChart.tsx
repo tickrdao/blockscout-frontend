@@ -19,22 +19,21 @@ interface Props {
   hint?: string;
 }
 
+// The homepage chart endpoint always returns the last 30 days; there is no range selector behind it.
+const PERIOD_LABEL = 'Last 30 days';
+
 const ChainIndicatorsChart = ({ isLoading: isLoadingProp, value, valueDiff, chartQuery, title, hint }: Props) => {
   const isLoading = isLoadingProp || chartQuery.isPending;
 
-  const valueTitleElement = (() => {
-    if (isLoading) {
-      return <Skeleton loading h="36px" w="200px"/>;
-    }
-
-    if (value.includes('N/A')) {
-      return <Text fontWeight={ 700 } fontSize="30px" lineHeight="36px" opacity="control.disabled">{ mdash }</Text>;
+  const valueElement = (() => {
+    if (!isLoading && value.includes('N/A')) {
+      return <Text as="span" opacity="control.disabled">{ mdash }</Text>;
     }
 
     return (
-      <Text fontWeight={ 700 } fontSize="30px" lineHeight="36px">
+      <Skeleton loading={ isLoading } as="span" minW="40px">
         { value }
-      </Text>
+      </Skeleton>
     );
   })();
 
@@ -43,31 +42,46 @@ const ChainIndicatorsChart = ({ isLoading: isLoadingProp, value, valueDiff, char
       return null;
     }
 
-    const diffColor = valueDiff >= 0 ? 'green.500' : 'red.500';
+    const diffColor = valueDiff >= 0 ? 'text.success' : 'text.error';
 
     return (
-      <Skeleton loading={ isLoading } display="flex" alignItems="center" color={ diffColor } ml={ 2 }>
-        <IconSvg name="arrows/up-head" boxSize={ 5 } mr={ 1 } transform={ valueDiff < 0 ? 'rotate(180deg)' : 'rotate(0)' }/>
-        <Text color={ diffColor } fontWeight={ 600 }>{ valueDiff }%</Text>
+      <Skeleton loading={ isLoading } display="flex" alignItems="center" color={ diffColor }>
+        <IconSvg name="arrows/up-head" boxSize={ 4 } transform={ valueDiff < 0 ? 'rotate(180deg)' : 'rotate(0)' }/>
+        <Text as="span" color={ diffColor }>{ valueDiff }%</Text>
       </Skeleton>
     );
   })();
 
   if (chartQuery.isError) {
-    return <FallbackChart term={ title } h={{ base: '144px', lg: '184px' }}/>;
+    return <FallbackChart term={ title } h="100%"/>;
   }
 
   return (
-    <Flex flexGrow={ 1 } flexDir="column">
-      <Skeleton loading={ isLoading } display="flex" alignItems="center" w="fit-content" columnGap={ 1 }>
-        <Text fontWeight={ 500 }>{ title }</Text>
-        { hint && <Hint label={ hint }/> }
-      </Skeleton>
-      <Flex mb={{ base: 0, lg: 2 }} mt={ 1 } alignItems="end">
-        { valueTitleElement }
-        { valueDiffElement }
+    <Flex flexGrow={ 1 } flexDir="column" minW={ 0 }>
+      <Flex
+        alignItems="center"
+        justifyContent="space-between"
+        columnGap={ 3 }
+        rowGap={ 1 }
+        flexWrap="wrap"
+        pb={ 3 }
+        minH={{ lg: '54px' }}
+      >
+        <Skeleton loading={ isLoading } display="flex" alignItems="center" columnGap={ 1 } w="fit-content">
+          <Text as="h2" textStyle="heading.sm" fontWeight={ 500 } color="heading">{ title }</Text>
+          { hint && <Hint label={ hint } boxSize={ 4 }/> }
+        </Skeleton>
+        <Flex alignItems="center" columnGap={ 3 }>
+          <Text textStyle="xs" color="text.secondary" whiteSpace="nowrap">
+            { PERIOD_LABEL }
+          </Text>
+          <Flex alignItems="center" columnGap={ 1 } textStyle="xs" fontWeight={ 500 } color="text.secondary" whiteSpace="nowrap">
+            { valueElement }
+            { valueDiffElement }
+          </Flex>
+        </Flex>
       </Flex>
-      <Flex h={{ base: '80px', lg: '110px' }} alignItems="flex-start" flexGrow={ 1 }>
+      <Flex alignItems="stretch" flexGrow={ 1 } minH="120px">
         <ChainIndicatorChartContainer { ...chartQuery } isPending={ isLoading }/>
       </Flex>
     </Flex>

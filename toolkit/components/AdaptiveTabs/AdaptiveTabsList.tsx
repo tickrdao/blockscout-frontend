@@ -10,6 +10,7 @@ import { Skeleton } from '../../chakra/skeleton';
 import type { TabsProps } from '../../chakra/tabs';
 import { TabsCounter, TabsList, TabsTrigger } from '../../chakra/tabs';
 import { useIsSticky } from '../../hooks/useIsSticky';
+import { STICKY_TOP, STICKY_TOP_DESKTOP } from '../../theme/globals/sticky-top';
 import AdaptiveTabsMenu from './AdaptiveTabsMenu';
 import useAdaptiveTabs from './useAdaptiveTabs';
 import useScrollToActiveTab from './useScrollToActiveTab';
@@ -80,7 +81,7 @@ const AdaptiveTabsList = (props: Props) => {
   }, [ tabs ]);
 
   const { tabsCut, tabsRefs, listRef, rightSlotRef, leftSlotRef } = useAdaptiveTabs(tabsList, isLoading || isMobile || tabs.length === 1);
-  const isSticky = useIsSticky(listRef, 5, stickyEnabled);
+  const isSticky = useIsSticky(listRef, (isMobile ? 0 : STICKY_TOP_DESKTOP) + 5, stickyEnabled);
   const activeTabIndex = tabsList.findIndex((tab) => getTabValue(tab) === activeTab) ?? 0;
   useScrollToActiveTab({ activeTabIndex, listRef, tabsRefs, isMobile, isLoading });
 
@@ -117,7 +118,7 @@ const AdaptiveTabsList = (props: Props) => {
         ...(props.stickyEnabled ? {
           position: 'sticky',
           boxShadow: { base: isSticky ? 'md' : 'none', lg: 'none' },
-          top: 0,
+          top: STICKY_TOP,
           zIndex: { base: 'sticky2', lg: 'docked' },
         } : { })
       }

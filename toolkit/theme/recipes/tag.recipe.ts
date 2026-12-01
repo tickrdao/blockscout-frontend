@@ -69,18 +69,20 @@ export const recipe = defineSlotRecipe({
 
   variants: {
     size: {
+      // Tickr tag: 12/18 medium, 8px x 2px padding, 4px radius
       md: {
         root: {
-          px: '1',
+          px: '2',
           py: '0.5',
-          minH: '6',
+          minH: '5.5',
           gap: '1',
           '--tag-avatar-size': 'spacing.4',
           '--tag-element-size': 'spacing.3',
           '--tag-element-offset': '0px',
         },
         label: {
-          textStyle: 'sm',
+          fontSize: '12px',
+          lineHeight: '18px',
         },
       },
       lg: {

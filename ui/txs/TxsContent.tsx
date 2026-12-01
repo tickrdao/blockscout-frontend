@@ -76,7 +76,14 @@ const TxsContent = ({
 
   const content = items && items.length > 0 ? (
     <>
-      <Box display={ isTableView ? 'none' : 'block' }>
+      <Box
+        display={ isTableView ? 'none' : 'block' }
+        bg="bg.raised"
+        borderWidth="1px"
+        borderColor="border.raised"
+        borderRadius="lg"
+        overflow="hidden"
+      >
         <TxsList
           showBlockInfo={ showBlockInfo }
           socketType={ socketType }
@@ -89,9 +96,13 @@ const TxsContent = ({
       </Box>
       <Box
         display={ isTableView ? 'block' : 'none' }
-        overflowX={ isMobile ? 'scroll' : undefined }
-        mx={ isMobile ? -3 : 0 }
-        px={ isMobile ? 3 : 0 }
+        bg="bg.raised"
+        borderWidth="1px"
+        borderColor="border.raised"
+        borderRadius="lg"
+        // clip (not hidden) keeps the sticky table header working on desktop
+        overflowX={ isMobile ? 'scroll' : 'clip' }
+        overflowY={ isMobile ? undefined : 'clip' }
       >
         <TxsTable
           txs={ items }

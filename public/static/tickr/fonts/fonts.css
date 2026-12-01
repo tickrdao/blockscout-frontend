@@ -1,0 +1,33 @@
+/* Tickr typefaces, copied from the Tickr design system (styles/fonts.css).
+   Loaded through NEXT_PUBLIC_FONT_FAMILY_BODY / NEXT_PUBLIC_FONT_FAMILY_HEADING.
+   Vertical metrics are overridden so capitals and figures sit in the middle of their line box;
+   the totals stay the same, so line heights don't change. */
+@font-face {
+  font-family: "Tickr Onest";
+  src: url("./onest-latin.woff2") format("woff2");
+  ascent-override: 100%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tickr IBM Plex Mono";
+  src: url("./ibm-plex-mono-latin.woff2") format("woff2");
+  ascent-override: 100%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tickr IBM Plex Mono";
+  src: url("./ibm-plex-mono-latin-500.woff2") format("woff2");
+  ascent-override: 100%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+  font-weight: 500 700;
+  font-display: swap;
+}

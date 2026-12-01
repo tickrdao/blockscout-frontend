@@ -6,9 +6,11 @@ import { TableBody, TableCell, TableRoot, TableRow } from 'toolkit/chakra/table'
 import FallbackBox from 'ui/shared/fallbacks/FallbackBox';
 import IconSvg from 'ui/shared/IconSvg';
 
+import { HOME_CARD_PX } from '../HomeCard';
+
 const LatestTxsFallback = (props: BoxProps) => {
   return (
-    <Box { ...props }>
+    <Box px={ HOME_CARD_PX } py={ 4 } { ...props }>
       <Box color="text.secondary" textStyle="sm">Failed to load data. Please try again later.</Box>
       <TableRoot mt={ 3 } borderTopWidth="1px" borderColor="border.divider">
         <TableBody>

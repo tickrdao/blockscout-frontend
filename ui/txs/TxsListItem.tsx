@@ -54,7 +54,7 @@ const TxsListItem = ({
 
   return (
     <ListItemMobile display="block" width="100%" animation={ animation } key={ tx.hash }>
-      <Flex justifyContent="space-between" alignItems="flex-start" mt={ 4 }>
+      <Flex justifyContent="space-between" alignItems="flex-start">
         <HStack flexWrap="wrap">
           { translationIsLoading || translationData ? (
             <TxTranslationType
@@ -135,7 +135,7 @@ const TxsListItem = ({
         </Flex>
       ) }
       { !config.UI.views.tx.hiddenFields?.tx_fee && (
-        <Flex mt={ 2 } mb={ 3 } columnGap={ 2 }>
+        <Flex mt={ 2 } columnGap={ 2 }>
           { (tx.stability_fee !== undefined || tx.fee.value !== null) && (
             <>
               <Skeleton loading={ isLoading } display="inline-block" whiteSpace="pre">Fee</Skeleton>

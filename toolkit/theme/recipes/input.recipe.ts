@@ -8,7 +8,7 @@ export const recipe = defineRecipe({
     position: 'relative',
     appearance: 'textfield',
     textAlign: 'start',
-    borderRadius: 'base',
+    borderRadius: 'md',
     height: 'var(--input-height)',
     minW: 'var(--input-height)',
     color: 'input.fg',
@@ -48,7 +48,7 @@ export const recipe = defineRecipe({
     variant: {
       outline: {
         bg: 'input.bg',
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderColor: 'input.border.filled',
         focusVisibleRing: 'none',
         _placeholder: {

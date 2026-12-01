@@ -6,9 +6,7 @@ import AppErrorBoundary from 'ui/shared/AppError/AppErrorBoundary';
 import HeaderMobile from 'ui/snippets/header/HeaderMobile';
 
 import * as Layout from './components';
-
-const TOP_BAR_HEIGHT = 36;
-const HEADER_HEIGHT_MOBILE = 56;
+import { HEADER_MOBILE_HEIGHT, TOP_BAR_HEIGHT } from './utils';
 
 const LayoutApp = ({ children }: Props) => {
   return (
@@ -23,7 +21,7 @@ const LayoutApp = ({ children }: Props) => {
         <HeaderMobile/>
         <Layout.MainArea
           minH={{
-            base: `calc(100dvh - ${ TOP_BAR_HEIGHT + HEADER_HEIGHT_MOBILE }px)`,
+            base: `calc(100dvh - ${ TOP_BAR_HEIGHT + HEADER_MOBILE_HEIGHT }px)`,
             lg: `calc(100dvh - ${ TOP_BAR_HEIGHT }px)`,
           }}
           flex={ 1 }

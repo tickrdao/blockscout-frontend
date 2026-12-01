@@ -1,10 +1,8 @@
-import { HStack } from '@chakra-ui/react';
 import React from 'react';
 
 import config from 'configs/app';
 import { layerLabels } from 'lib/rollups/utils';
 import { SocketProvider } from 'lib/socket/context';
-import { Heading } from 'toolkit/chakra/heading';
 import AdaptiveTabs from 'toolkit/components/AdaptiveTabs/AdaptiveTabs';
 import LatestOptimisticDeposits from 'ui/home/latestDeposits/LatestOptimisticDeposits';
 import LatestTxs from 'ui/home/LatestTxs';
@@ -14,18 +12,38 @@ import FallbackRpcIcon from 'ui/shared/fallbacks/FallbackRpcIcon';
 import useAuth from 'ui/snippets/auth/useIsAuth';
 
 import { useHomeRpcDataContext } from './fallbacks/rpcDataContext';
+import { HOME_CARD_PX, HomeCard, HomeCardHeader, HomeViewAllLink } from './HomeCard';
 import LatestCrossChainTxs from './latestCrossChainTxs/LatestCrossChainTxs';
 import LatestArbitrumDeposits from './latestDeposits/LatestArbitrumDeposits';
+import { getLatestTxsUrl } from './utils';
 
 const rollupFeature = config.features.rollup;
 const zetachainFeature = config.features.zetachain;
 const crossChainTxsFeature = config.features.crossChainTxs;
+
+// tabs sit inside the white card, under its header
+const TABS_LIST_PROPS = {
+  bgColor: 'transparent',
+  mx: 0,
+  px: HOME_CARD_PX,
+  w: '100%',
+  mb: 0,
+  pt: 2,
+};
 
 const Transactions = () => {
 
   const isAuth = useAuth();
   const rpcDataContext = useHomeRpcDataContext();
   const isRpcData = rpcDataContext.isEnabled && !rpcDataContext.isLoading && !rpcDataContext.isError && rpcDataContext.subscriptions.includes('latest-txs');
+
+  const header = (
+    <HomeCardHeader
+      title="Latest Transactions"
+      titleExtra={ isRpcData ? <FallbackRpcIcon/> : null }
+      right={ <HomeViewAllLink href={ getLatestTxsUrl() } ariaLabel="View all transactions"/> }
+    />
+  );
 
   if ((rollupFeature.isEnabled && (rollupFeature.type === 'optimistic' || rollupFeature.type === 'arbitrum')) || isAuth || zetachainFeature.isEnabled) {
     const tabs = [
@@ -46,13 +64,10 @@ const Transactions = () => {
       isAuth && { id: 'watchlist', title: 'Watch list', component: <LatestWatchlistTxs/> },
     ].filter(Boolean);
     return (
-      <>
-        <HStack mb={ 3 }>
-          <Heading level="3" >Transactions</Heading>
-          { isRpcData && <FallbackRpcIcon/> }
-        </HStack>
-        <AdaptiveTabs tabs={ tabs } unmountOnExit={ false } listProps={{ mb: 3 }}/>
-      </>
+      <HomeCard>
+        { header }
+        <AdaptiveTabs tabs={ tabs } unmountOnExit={ false } listProps={ TABS_LIST_PROPS }/>
+      </HomeCard>
     );
   }
 
@@ -63,24 +78,18 @@ const Transactions = () => {
     ];
 
     return (
-      <>
-        <HStack mb={ 3 }>
-          <Heading level="3" >Latest transactions</Heading>
-          { isRpcData && <FallbackRpcIcon/> }
-        </HStack>
-        <AdaptiveTabs tabs={ tabs } unmountOnExit={ false } listProps={{ mb: 3 }}/>
-      </>
+      <HomeCard>
+        { header }
+        <AdaptiveTabs tabs={ tabs } unmountOnExit={ false } listProps={ TABS_LIST_PROPS }/>
+      </HomeCard>
     );
   }
 
   return (
-    <>
-      <HStack mb={ 3 }>
-        <Heading level="3" >Latest transactions</Heading>
-        { isRpcData && <FallbackRpcIcon/> }
-      </HStack>
+    <HomeCard>
+      { header }
       <LatestTxs/>
-    </>
+    </HomeCard>
   );
 };
 

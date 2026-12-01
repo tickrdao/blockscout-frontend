@@ -1,4 +1,4 @@
-import { Box, Flex } from '@chakra-ui/react';
+import { Box, Grid } from '@chakra-ui/react';
 import React from 'react';
 
 import config from 'configs/app';
@@ -36,18 +36,26 @@ const Home = () => {
     <HomeRpcDataContextProvider>
       <Box as="main">
         <HeroBanner/>
-        <Flex flexDir={{ base: 'column', lg: 'row' }} columnGap={ 2 } rowGap={ 1 } mt={ 3 } _empty={{ mt: 0 }}>
+        <Grid
+          templateColumns={{ base: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' }}
+          gap={{ base: 4, lg: 6 }}
+          mt={{ base: 6, lg: 10 }}
+          _empty={{ mt: 0 }}
+        >
           <Stats/>
           <ChainIndicators/>
-        </Flex>
-        { !isMobile && config.UI.homepage.highlights && <Highlights mt={ 3 }/> }
+        </Grid>
+        { !isMobile && config.UI.homepage.highlights && <Highlights mt={ 6 }/> }
         { isMobile && <AdBanner mt={ 6 } mx="auto" justifyContent="center" format="mobile"/> }
-        <Flex mt={ 8 } direction={{ base: 'column', lg: 'row' }} columnGap={ 12 } rowGap={ 6 }>
+        <Grid
+          mt={{ base: 6, lg: 10 }}
+          templateColumns={{ base: 'minmax(0, 1fr)', lg: 'repeat(2, minmax(0, 1fr))' }}
+          gap={{ base: 4, lg: 6 }}
+          alignItems="stretch"
+        >
           { leftWidget }
-          <Box flexGrow={ 1 }>
-            <Transactions/>
-          </Box>
-        </Flex>
+          <Transactions/>
+        </Grid>
       </Box>
     </HomeRpcDataContextProvider>
   );

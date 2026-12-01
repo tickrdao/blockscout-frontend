@@ -18,6 +18,8 @@ import TxEntityL1 from 'ui/shared/entities/tx/TxEntityL1';
 import SocketNewItemsNotice from 'ui/shared/SocketNewItemsNotice';
 import TimeWithTooltip from 'ui/shared/time/TimeWithTooltip';
 
+import { HOME_CARD_PX } from '../HomeCard';
+
 type DepositsItem = {
   l1BlockNumber: number | null;
   l1TxHash: string | null;
@@ -138,10 +140,12 @@ const LatestDepositsItem = ({ item, isLoading }: ItemProps) => {
   return (
     <Box
       width="100%"
-      borderBottom="1px solid"
-      borderColor="border.divider"
-      py={ 4 }
-      px={{ base: 0, lg: 4 }}
+      borderTopWidth="1px"
+      borderTopStyle="solid"
+      borderTopColor="border.subtle"
+      _first={{ borderTopWidth: 0 }}
+      py={ 3 }
+      px={ HOME_CARD_PX }
       textStyle="sm"
     >
       { content }
@@ -154,14 +158,15 @@ const LatestDeposits = ({ isLoading, items, showSocketErrorAlert, socketItemsNum
   return (
     <>
       <SocketNewItemsNotice
-        borderBottomRadius={ 0 }
+        borderRadius={ 0 }
+        px={ HOME_CARD_PX }
         url={ depositsUrl }
         num={ socketItemsNum }
         showErrorAlert={ showSocketErrorAlert }
         type="deposit"
         isLoading={ isLoading }
       />
-      <Box mb={{ base: 3, lg: 4 }}>
+      <Box>
         { items.map(((item, index) => (
           <LatestDepositsItem
             key={ item.l1TxHash + item.l2TxHash + (isLoading ? index : '') }
@@ -170,7 +175,7 @@ const LatestDeposits = ({ isLoading, items, showSocketErrorAlert, socketItemsNum
           />
         ))) }
       </Box>
-      <Flex justifyContent="center">
+      <Flex justifyContent="center" px={ HOME_CARD_PX } py={ 3 } borderTopWidth="1px" borderTopStyle="solid" borderTopColor="border.subtle">
         <Link textStyle="sm" href={ depositsUrl }>View all deposits</Link>
       </Flex>
     </>

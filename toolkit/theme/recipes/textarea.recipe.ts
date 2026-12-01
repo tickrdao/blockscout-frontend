@@ -9,7 +9,7 @@ export const recipe = defineRecipe({
     position: 'relative',
     appearance: 'none',
     textAlign: 'start',
-    borderRadius: 'base',
+    borderRadius: 'md',
     color: 'input.fg',
     '--focus-color': 'colors.border.error',
     '--error-color': 'colors.border.error',
@@ -32,7 +32,7 @@ export const recipe = defineRecipe({
     variant: {
       outline: {
         bg: 'input.bg',
-        borderWidth: '2px',
+        borderWidth: '1px',
         borderColor: 'input.border',
         focusVisibleRing: 'none',
         _hover: {

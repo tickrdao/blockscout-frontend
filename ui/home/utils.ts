@@ -1,5 +1,7 @@
 import type { HomeStatsWidgetId } from 'types/homepage';
 
+import { route } from 'nextjs-routes';
+
 import config from 'configs/app';
 import type { Props as StatsWidgetProps } from 'ui/shared/stats/StatsWidget';
 
@@ -19,4 +21,8 @@ export const sortHomeStatsItems = (a: HomeStatsItem, b: HomeStatsItem) => {
     return -1;
   }
   return 0;
+};
+
+export const getLatestTxsUrl = (): string => {
+  return route({ pathname: '/txs', query: config.features.zetachain.isEnabled ? { tab: 'evm' } : undefined });
 };

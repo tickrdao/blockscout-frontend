@@ -8,9 +8,9 @@ import { publicClient } from 'lib/web3/client';
 import { mdash } from 'toolkit/utils/htmlEntities';
 import FallbackRpcIcon from 'ui/shared/fallbacks/FallbackRpcIcon';
 import GasPrice from 'ui/shared/gas/GasPrice';
-import StatsWidget from 'ui/shared/stats/StatsWidget';
 import { GWEI } from 'ui/shared/value/utils';
 
+import { HomeStatsCard } from '../HomeStatsCard';
 import type { HomeStatsItem } from '../utils';
 import { isHomeStatsItemEnabled, sortHomeStatsItems } from '../utils';
 import { useHomeRpcDataContext } from './rpcDataContext';
@@ -151,7 +151,7 @@ const StatsDegraded = () => {
     ]
       .filter(Boolean)
       .filter(isHomeStatsItemEnabled)
-      .sort(sortHomeStatsItems);;
+      .sort(sortHomeStatsItems);
   })();
 
   if (items.length === 0) {
@@ -161,20 +161,18 @@ const StatsDegraded = () => {
   return (
     <Grid
       gridTemplateColumns="1fr 1fr"
-      gridGap={{ base: 1, lg: 2 }}
-      flexBasis="50%"
-      flexGrow={ 1 }
+      gap={{ base: 2, lg: 4 }}
+      minW={ 0 }
     >
       { items.map((item, index) => (
-        <StatsWidget
+        <HomeStatsCard
           key={ item.id }
           { ...item }
           isLoading={ isLoading || item.isLoading }
-          _last={ items.length % 2 === 1 && index === items.length - 1 ? { gridColumn: 'span 2' } : undefined }/>
-      ),
-      ) }
+          gridColumn={ items.length % 2 === 1 && index === items.length - 1 ? 'span 2' : undefined }
+        />
+      )) }
     </Grid>
-
   );
 };
 

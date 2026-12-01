@@ -31,7 +31,7 @@ export const recipe = defineSlotRecipe({
       minH: 'var(--select-trigger-height)',
       pr: 'var(--select-trigger-padding-right)',
       pl: 'var(--select-trigger-padding-left)',
-      borderRadius: 'base',
+      borderRadius: 'md',
       userSelect: 'none',
       textAlign: 'start',
       fontWeight: 'medium',
@@ -145,7 +145,7 @@ export const recipe = defineSlotRecipe({
     variant: {
       outline: {
         trigger: {
-          borderWidth: '2px',
+          borderWidth: '1px',
           bg: 'input.bg',
           color: 'select.trigger.outline.fg',
           borderColor: 'input.border.filled',

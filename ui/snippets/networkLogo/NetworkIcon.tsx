@@ -22,11 +22,14 @@ const IconFallback = () => {
   );
 };
 
+const DEFAULT_SIZE = '30px';
+
 type Props = {
   className?: string;
+  imageSize?: string;
 };
 
-const NetworkIcon = ({ className }: Props) => {
+const NetworkIcon = ({ className, imageSize = DEFAULT_SIZE }: Props) => {
 
   const iconSrc = useColorModeValue(config.UI.navigation.icon.default, config.UI.navigation.icon.dark || config.UI.navigation.icon.default);
 
@@ -37,8 +40,8 @@ const NetworkIcon = ({ className }: Props) => {
       aria-label="Link to main page"
     >
       <Image
-        w="30px"
-        h="30px"
+        w={ imageSize }
+        h={ imageSize }
         src={ iconSrc }
         alt={ `${ config.chain.name } network icon` }
         fallback={ <IconFallback/> }

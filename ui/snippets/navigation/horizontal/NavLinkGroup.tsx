@@ -63,14 +63,15 @@ const NavLinkGroup = ({ item }: Props) => {
         listStyleType="none"
         display="flex"
         alignItems="center"
-        px={ 2 }
-        py={ 1.5 }
+        columnGap={ 1.5 }
+        px={ 3 }
+        py={ 2 }
         textStyle="sm"
         fontWeight={ 500 }
         variant="navigation"
         { ...(item.isActive ? { 'data-selected': true } : {}) }
         { ...(open ? { 'data-active': true } : {}) }
-        borderRadius="base"
+        borderRadius="md"
       >
         { item.text }
         { isHighlighted && (
@@ -80,7 +81,7 @@ const NavLinkGroup = ({ item }: Props) => {
             ml={{ lg: '2px' }}
           />
         ) }
-        <IconSvg name="arrows/east-mini" boxSize={ 5 } transform="rotate(-90deg)" ml={ 1 }/>
+        <IconSvg name="arrows/east-mini" boxSize={ 4 } transform="rotate(-90deg)"/>
       </Link>
     </Tooltip>
   );

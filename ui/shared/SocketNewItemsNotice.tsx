@@ -9,6 +9,21 @@ import { TableCell, TableRow } from 'toolkit/chakra/table';
 
 const flashblocksFeature = config.features.flashblocks;
 
+// Tickr "N more items have come in" banner: light brand strip across the top of a card
+const BANNER_PROPS = {
+  bg: 'bg.brand.subtle',
+  color: 'text.secondary',
+  borderBottomWidth: '1px',
+  borderBottomStyle: 'solid',
+  borderBottomColor: 'border.brand.subtle',
+} as const;
+
+const LINK_PROPS = {
+  color: 'text.brand',
+  fontWeight: 500,
+  _hover: { color: 'link.primary.hover' },
+} as const;
+
 interface InjectedProps {
   content: React.ReactNode;
 }
@@ -66,13 +81,13 @@ const SocketNewItemsNotice = chakra(({ children, className, url, num, showErrorA
 
     if (type === 'cross_chain_transaction') {
       return (
-        <Link href={ url } onClick={ !url ? handleLinkClick : undefined }>More { name }s available</Link>
+        <Link href={ url } onClick={ !url ? handleLinkClick : undefined } { ...LINK_PROPS }>More { name }s available</Link>
       );
     }
 
     return (
       <>
-        <Link href={ url } onClick={ !url ? handleLinkClick : undefined }>{ num.toLocaleString() } more { name }{ num > 1 ? 's' : '' }</Link>
+        <Link href={ url } onClick={ !url ? handleLinkClick : undefined } { ...LINK_PROPS }>{ num.toLocaleString() } more { name }{ num > 1 ? 's' : '' }</Link>
         <Text whiteSpace="pre"> ha{ num > 1 ? 've' : 's' } come in</Text>
       </>
     );
@@ -81,10 +96,11 @@ const SocketNewItemsNotice = chakra(({ children, className, url, num, showErrorA
   const content = !isLoading ? (
     <Alert
       className={ className }
-      status={ showErrorAlert || !num ? 'warning_table' : 'info' }
+      status={ showErrorAlert ? 'warning_table' : 'info' }
       px={ 4 }
       py="6px"
       textStyle="sm"
+      { ...(showErrorAlert ? {} : BANNER_PROPS) }
     >
       { alertContent }
     </Alert>

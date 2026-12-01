@@ -9,10 +9,10 @@ import { HOMEPAGE_STATS, HOMEPAGE_STATS_MICROSERVICE } from 'stubs/stats';
 import GasInfoTooltip from 'ui/shared/gas/GasInfoTooltip';
 import GasPrice from 'ui/shared/gas/GasPrice';
 import IconSvg from 'ui/shared/IconSvg';
-import StatsWidget from 'ui/shared/stats/StatsWidget';
 import { WEI } from 'ui/shared/value/utils';
 
 import StatsDegraded from './fallbacks/StatsDegraded';
+import { HomeStatsCard } from './HomeStatsCard';
 import type { HomeStatsItem } from './utils';
 import { isHomeStatsItemEnabled, sortHomeStatsItems } from './utils';
 
@@ -217,20 +217,18 @@ const Stats = () => {
   return (
     <Grid
       gridTemplateColumns="1fr 1fr"
-      gridGap={{ base: 1, lg: 2 }}
-      flexBasis="50%"
-      flexGrow={ 1 }
+      gap={{ base: 2, lg: 4 }}
+      minW={ 0 }
     >
       { items.map((item, index) => (
-        <StatsWidget
+        <HomeStatsCard
           key={ item.id }
           { ...item }
           isLoading={ isLoading }
-          _last={ items.length % 2 === 1 && index === items.length - 1 ? { gridColumn: 'span 2' } : undefined }/>
-      ),
-      ) }
+          gridColumn={ items.length % 2 === 1 && index === items.length - 1 ? 'span 2' : undefined }
+        />
+      )) }
     </Grid>
-
   );
 };
 

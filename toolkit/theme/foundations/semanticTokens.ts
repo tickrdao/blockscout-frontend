@@ -23,7 +23,7 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
     // GLOBAL
     global: {
       body: {
-        bg: { value: '{colors.bg.primary}' },
+        bg: { value: '{colors.bg.page}' },
         fg: { value: '{colors.text.primary}' },
       },
       mark: {
@@ -33,30 +33,67 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
         thumb: { value: { _light: '{colors.blackAlpha.300}', _dark: '{colors.whiteAlpha.300}' } },
       },
       selection: {
-        bg: { value: { _light: '#E3CFE7', _dark: '#754B7D' } },
+        bg: { value: { _light: '{colors.atlantic.100}', _dark: '{colors.atlantic.700}' } },
       },
     },
 
     // FOUNDATIONS
     heading: {
-      DEFAULT: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.whiteAlpha.800}' } },
+      DEFAULT: { value: '{colors.text.primary}' },
     },
     text: {
       primary: { value: { _light: '{colors.theme.text.primary._light}', _dark: '{colors.theme.text.primary._dark}' } },
       secondary: { value: { _light: '{colors.theme.text.secondary._light}', _dark: '{colors.theme.text.secondary._dark}' } },
+      // timestamps, captions, helper text (Figma slate-300)
+      tertiary: { value: { _light: '{colors.slate.300}', _dark: '{colors.slate.300}' } },
+      // brand-coloured text on light brand surfaces, e.g. "View All" pills (Figma icon-brand / atlantic-600)
+      brand: { value: { _light: '{colors.atlantic.600}', _dark: '{colors.atlantic.300}' } },
+      // text on dark/brand surfaces such as the hero banner (Figma text-bold-on-dark)
+      onDark: { value: '{colors.white}' },
       error: { value: '{colors.red.500}' },
-      success: { value: { _light: '{colors.green.500}', _dark: '{colors.green.200}' } },
+      success: { value: { _light: '{colors.success.700}', _dark: '{colors.success.500}' } },
     },
     bg: {
-      primary: { value: { _light: '{colors.theme.bg.primary._light}', _dark: '{colors.theme.bg.primary._dark}' } },
+      // Upstream layout (Container, ActionBar, sticky tabs, mobile header) paints bg.primary as the page colour,
+      // so in light mode it is the Tickr canvas (#EBEDF1). theme.bg.primary is left white on purpose:
+      // the colour-theme switcher writes it into --chakra-colors-white, so overriding it would turn every white grey.
+      primary: { value: { _light: '{colors.slate.50}', _dark: '{colors.theme.bg.primary._dark}' } },
+      // page canvas behind raised surfaces (alias of bg.primary)
+      page: { value: '{colors.bg.primary}' },
+      // cards, header, table containers, inputs (Figma white with border.raised)
+      raised: { value: { _light: '{colors.white}', _dark: '{colors.slate.800}' } },
+      // muted fills inside raised surfaces: table header row, icon chips, neutral tags
+      subtle: { value: { _light: '{colors.slate.50}', _dark: '{colors.whiteAlpha.100}' } },
+      // floating header bar (white 80% + backdrop blur)
+      translucent: { value: { _light: '{colors.white/80}', _dark: '{colors.slate.800/80}' } },
+      // highlighted / freshly-arrived list rows
+      highlight: { value: { _light: '{colors.atlantic.500/7}', _dark: '{colors.atlantic.500/12}' } },
+      brand: {
+        // light brand fill: metric icon chips, "View All" pills, new-items banner (atlantic-50)
+        subtle: { value: { _light: '{colors.atlantic.50}', _dark: '{colors.atlantic.900}' } },
+        // hover state of bg.brand.subtle (atlantic-100)
+        subtleHover: { value: { _light: '{colors.atlantic.100}', _dark: '{colors.atlantic.800}' } },
+      },
     },
     border: {
-      divider: { value: { _light: '{colors.blackAlpha.100}', _dark: '{colors.whiteAlpha.100}' } },
+      divider: { value: { _light: '{colors.slate.75}', _dark: '{colors.whiteAlpha.100}' } },
+      // outline of raised surfaces, outlined buttons, tabs baseline (Figma border-raised #CDD2DC)
+      raised: { value: { _light: '{colors.slate.100}', _dark: '{colors.whiteAlpha.200}' } },
+      // row dividers inside raised surfaces (Figma #EBEDF1)
+      subtle: { value: { _light: '{colors.slate.50}', _dark: '{colors.whiteAlpha.100}' } },
+      // emphasized borders and outline-button hover (Figma border-strong)
+      strong: { value: { _light: '{colors.slate.500}', _dark: '{colors.whiteAlpha.500}' } },
+      brand: {
+        DEFAULT: { value: { _light: '{colors.atlantic.200}', _dark: '{colors.atlantic.700}' } },
+        subtle: { value: { _light: '{colors.atlantic.100}', _dark: '{colors.atlantic.800}' } },
+      },
       error: { value: '{colors.red.500}' },
     },
     icon: {
       primary: { value: { _light: '{colors.theme.icon.primary._light}', _dark: '{colors.theme.icon.primary._dark}' } },
       secondary: { value: { _light: '{colors.theme.icon.secondary._light}', _dark: '{colors.theme.icon.secondary._dark}' } },
+      // brand icons, e.g. metric card chips (Figma icon-brand)
+      brand: { value: { _light: '{colors.atlantic.600}', _dark: '{colors.atlantic.400}' } },
     },
 
     // ELEMENTS
@@ -79,23 +116,30 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
       },
       outline: {
         fg: {
-          DEFAULT: { value: { _light: '{colors.theme.button.primary._light}', _dark: '{colors.theme.button.primary._dark}' } },
+          DEFAULT: { value: '{colors.text.primary}' },
+        },
+        bg: {
+          DEFAULT: { value: '{colors.bg.raised}' },
+        },
+        border: {
+          DEFAULT: { value: '{colors.border.raised}' },
+          hover: { value: '{colors.border.strong}' },
         },
       },
       subtle: {
         fg: {
-          DEFAULT: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.whiteAlpha.800}' } },
+          DEFAULT: { value: { _light: '{colors.slate.500}', _dark: '{colors.whiteAlpha.800}' } },
         },
         bg: {
-          DEFAULT: { value: { _light: '{colors.blackAlpha.200}', _dark: '{colors.whiteAlpha.200}' } },
+          DEFAULT: { value: '{colors.bg.subtle}' },
         },
       },
       dropdown: {
         fg: {
-          DEFAULT: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.whiteAlpha.800}' } },
+          DEFAULT: { value: '{colors.text.primary}' },
         },
         border: {
-          DEFAULT: { value: { _light: '{colors.gray.100}', _dark: '{colors.gray.600}' } },
+          DEFAULT: { value: '{colors.border.raised}' },
         },
       },
       header: {
@@ -124,10 +168,10 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
       },
       pagination: {
         fg: {
-          DEFAULT: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.gray.50}' } },
+          DEFAULT: { value: '{colors.text.primary}' },
         },
         border: {
-          DEFAULT: { value: { _light: '{colors.gray.100}', _dark: '{colors.whiteAlpha.100}' } },
+          DEFAULT: { value: '{colors.border.raised}' },
         },
       },
       hero: {
@@ -183,11 +227,18 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
         DEFAULT: { value: { _light: '{colors.theme.link.primary._light}', _dark: '{colors.theme.link.primary._dark}' } },
         hover: { value: '{colors.hover}' },
       },
+      pill: {
+        fg: { value: '{colors.text.brand}' },
+        bg: {
+          DEFAULT: { value: '{colors.bg.brand.subtle}' },
+          hover: { value: '{colors.bg.brand.subtleHover}' },
+        },
+      },
       secondary: {
         DEFAULT: { value: '{colors.text.secondary}' },
       },
       underlaid: {
-        bg: { value: { _light: '{colors.gray.100}', _dark: '{colors.gray.800}' } },
+        bg: { value: '{colors.bg.subtle}' },
       },
       subtle: {
         DEFAULT: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.gray.400}' } },
@@ -195,7 +246,8 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
       },
       navigation: {
         fg: {
-          DEFAULT: { value: '{colors.text.primary}' },
+          // idle header nav labels (Figma slate-500)
+          DEFAULT: { value: { _light: '{colors.slate.500}', _dark: '{colors.text.primary}' } },
           selected: { value: { _light: '{colors.theme.navigation.text.selected._light}', _dark: '{colors.theme.navigation.text.selected._dark}' } },
           hover: { value: { _light: '{colors.hover}' } },
           active: { value: { _light: '{colors.hover}' } },
@@ -223,7 +275,7 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
     },
     progress: {
       track: {
-        DEFAULT: { value: { _light: '{colors.gray.100}', _dark: '{colors.whiteAlpha.100}' } },
+        DEFAULT: { value: { _light: '{colors.slate.75}', _dark: '{colors.whiteAlpha.100}' } },
       },
     },
     progressCircle: {
@@ -241,6 +293,11 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
       solid: {
         fg: {
           DEFAULT: { value: { _light: '{colors.theme.tabs.text.primary._light}', _dark: '{colors.theme.tabs.text.primary._dark}' } },
+          selected: { value: { _light: '{colors.atlantic.500}', _dark: '{colors.atlantic.400}' } },
+        },
+        border: {
+          DEFAULT: { value: '{colors.border.raised}' },
+          selected: { value: { _light: '{colors.atlantic.500}', _dark: '{colors.atlantic.400}' } },
         },
       },
       secondary: {
@@ -248,7 +305,7 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
           DEFAULT: { value: '{colors.text.primary}' },
         },
         border: {
-          DEFAULT: { value: { _light: '{colors.gray.300}', _dark: '{colors.gray.600}' } },
+          DEFAULT: { value: '{colors.border.raised}' },
         },
       },
       segmented: {
@@ -291,23 +348,23 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
     },
     input: {
       fg: {
-        DEFAULT: { value: { _light: '{colors.gray.800}', _dark: '{colors.gray.50}' } },
+        DEFAULT: { value: '{colors.text.primary}' },
         error: { value: '{colors.text.error}' },
       },
       bg: {
-        DEFAULT: { value: '{colors.bg.primary}' },
+        DEFAULT: { value: '{colors.bg.raised}' },
         readOnly: { value: { _light: '{colors.gray.200}', _dark: '{colors.gray.800}' } },
       },
       border: {
-        DEFAULT: { value: { _light: '{colors.gray.100}', _dark: '{colors.gray.600}' } },
-        hover: { value: { _light: '{colors.gray.200}', _dark: '{colors.gray.500}' } },
+        DEFAULT: { value: { _light: '{colors.slate.300}', _dark: '{colors.gray.600}' } },
+        hover: { value: { _light: '{colors.slate.500}', _dark: '{colors.gray.500}' } },
         focus: { value: '{colors.hover}' },
-        filled: { value: { _light: '{colors.gray.100}', _dark: '{colors.gray.600}' } },
+        filled: { value: { _light: '{colors.slate.300}', _dark: '{colors.gray.600}' } },
         readOnly: { value: { _light: '{colors.gray.200}', _dark: '{colors.gray.800}' } },
         error: { value: '{colors.red.500}' },
       },
       placeholder: {
-        DEFAULT: { value: { _light: '{colors.gray.400}', _dark: '{colors.gray.500}' } },
+        DEFAULT: { value: { _light: '{colors.slate.300}', _dark: '{colors.gray.500}' } },
         error: { value: '{colors.red.500}' },
       },
       element: {
@@ -359,16 +416,16 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
     },
     badge: {
       gray: {
-        bg: { value: { _light: '{colors.blackAlpha.50}', _dark: '{colors.whiteAlpha.100}' } },
-        fg: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.whiteAlpha.800}' } },
+        bg: { value: '{colors.bg.subtle}' },
+        fg: { value: { _light: '{colors.slate.600}', _dark: '{colors.whiteAlpha.800}' } },
       },
       green: {
-        bg: { value: { _light: '{colors.green.50}', _dark: '{colors.green.800}' } },
-        fg: { value: { _light: '{colors.green.500}', _dark: '{colors.green.200}' } },
+        bg: { value: { _light: '{colors.success.50}', _dark: '{colors.success.700/40}' } },
+        fg: { value: { _light: '{colors.success.700}', _dark: '{colors.success.50}' } },
       },
       red: {
-        bg: { value: { _light: '{colors.red.50}', _dark: '{colors.red.800}' } },
-        fg: { value: { _light: '{colors.red.500}', _dark: '{colors.red.200}' } },
+        bg: { value: { _light: '{colors.danger.50}', _dark: '{colors.danger.700/40}' } },
+        fg: { value: { _light: '{colors.danger.700}', _dark: '{colors.danger.50}' } },
       },
       purple: {
         bg: { value: { _light: '{colors.purple.50}', _dark: '{colors.purple.800}' } },
@@ -379,12 +436,12 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
         fg: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.whiteAlpha.800}' } },
       },
       orange: {
-        bg: { value: { _light: '{colors.orange.50}', _dark: '{colors.orange.800}' } },
-        fg: { value: { _light: '{colors.orange.500}', _dark: '{colors.orange.100}' } },
+        bg: { value: { _light: '{colors.warning.50}', _dark: '{colors.warning.700/40}' } },
+        fg: { value: { _light: '{colors.warning.700}', _dark: '{colors.warning.50}' } },
       },
       blue: {
-        bg: { value: { _light: '{colors.blue.50}', _dark: '{colors.blue.800}' } },
-        fg: { value: { _light: '{colors.blue.500}', _dark: '{colors.blue.100}' } },
+        bg: { value: { _light: '{colors.atlantic.50}', _dark: '{colors.atlantic.800}' } },
+        fg: { value: { _light: '{colors.atlantic.600}', _dark: '{colors.atlantic.100}' } },
       },
       blue_alt: {
         bg: { value: { _light: '{colors.blue.50}', _dark: '{colors.blue.800}' } },
@@ -453,8 +510,8 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
     tag: {
       root: {
         subtle: {
-          bg: { value: { _light: '{colors.blackAlpha.50}', _dark: '{colors.whiteAlpha.100}' } },
-          fg: { value: { _light: '{colors.blackAlpha.800}', _dark: '{colors.whiteAlpha.800}' } },
+          bg: { value: '{colors.bg.subtle}' },
+          fg: { value: { _light: '{colors.slate.600}', _dark: '{colors.whiteAlpha.800}' } },
         },
         clickable: {
           bg: { value: { _light: '{colors.gray.100}', _dark: '{colors.gray.800}' } },
@@ -473,8 +530,17 @@ const semanticTokens: ThemingConfig['semanticTokens'] = {
     },
     table: {
       header: {
-        bg: { value: { _light: '{colors.blackAlpha.100}', _dark: '{colors.whiteAlpha.200}' } },
-        fg: { value: { _light: '{colors.blackAlpha.700}', _dark: '{colors.whiteAlpha.700}' } },
+        bg: { value: '{colors.bg.subtle}' },
+        fg: {
+          DEFAULT: { value: { _light: '{colors.slate.400}', _dark: '{colors.whiteAlpha.700}' } },
+          // sortable column header hover
+          hover: { value: { _light: '{colors.slate.950}', _dark: '{colors.whiteAlpha.900}' } },
+        },
+        border: { value: { _light: '{colors.slate.75}', _dark: '{colors.whiteAlpha.200}' } },
+      },
+      row: {
+        bg: { value: '{colors.bg.raised}' },
+        divider: { value: '{colors.border.subtle}' },
       },
     },
     checkbox: {
