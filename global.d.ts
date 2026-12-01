@@ -11,6 +11,7 @@ type CPreferences = {
 
 declare global {
   export interface Window {
+    readonly navigation?: { readonly canGoBack: boolean };
     ethereum?: WalletProvider | undefined;
     coinzilla_display: Array<CPreferences>;
     sevioads: Array<Array<Record<string, string>>> | undefined;

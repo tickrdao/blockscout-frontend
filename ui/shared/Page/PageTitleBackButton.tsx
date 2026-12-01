@@ -4,12 +4,11 @@ import React from 'react';
 import { IconButton } from 'toolkit/chakra/icon-button';
 import IconSvg from 'ui/shared/IconSvg';
 
-// Square "back" chip shown before page titles (Tickr design): goes back in history, or home on a fresh visit.
 export const PageTitleBackButton = () => {
   const router = useRouter();
 
   const handleClick = React.useCallback(() => {
-    if (window.history.length > 1) {
+    if (window.navigation?.canGoBack) {
       router.back();
     } else {
       router.push({ pathname: '/' });
